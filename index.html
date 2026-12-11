@@ -2,8 +2,11 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Mera Assistant</title>
 <style>
   :root {
@@ -15,13 +18,13 @@
     --shadow:0 2px 14px rgba(255,140,0,.08);
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, system-ui, sans-serif; background:var(--bg); color:var(--ink); height:100dvh; display:flex; flex-direction:column; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:var(--card); border-bottom:1px solid var(--line); }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, system-ui, sans-serif; background:var(--bg); color:var(--ink); height:100dvh; display:flex; flex-direction:column; overscroll-behavior:none; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:calc(12px + env(safe-area-inset-top)) 20px 14px; background:var(--card); border-bottom:1px solid var(--line); }
   header h1 { font-size:19px; margin:0; font-weight:600; letter-spacing:.3px; }
   header h1::after { content:""; display:block; width:28px; height:2px; margin-top:4px; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:2px; }
   header button { width:40px; height:40px; border-radius:50%; background:var(--bg); border:1px solid var(--line); font-size:18px; }
   #chat { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:10px; }
-  .msg { max-width:82%; padding:12px 15px; border-radius:18px; white-space:pre-wrap; line-height:1.5; font-size:15.5px; }
+  .msg { max-width:82%; padding:12px 15px; border-radius:18px; white-space:pre-wrap; word-break:break-word; line-height:1.5; font-size:15.5px; }
   .user { align-self:flex-end; background:var(--me); color:#1a1206; font-weight:500; border-bottom-right-radius:6px; }
   .bot { align-self:flex-start; background:var(--bot); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow); border-bottom-left-radius:6px; }
   .sys { align-self:center; font-size:12.5px; color:var(--mut); text-align:center; background:#14110d; padding:6px 12px; border-radius:20px; }
@@ -32,17 +35,17 @@
   #mic { background:linear-gradient(135deg,var(--gold),var(--gold2)); }
   #mic.on { background:var(--bad); animation:pulse 1s infinite; }
   @keyframes pulse { 50% { transform:scale(1.08); box-shadow:0 0 0 8px rgba(192,57,43,.15); } }
-  #settings { position:fixed; inset:0; background:var(--bg); overflow-y:auto; padding:20px; }
+  #settings { position:fixed; inset:0; z-index:45; background:var(--bg); overflow-y:auto; padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); }
   #settings h2 { margin-top:0; font-weight:600; }
   #settings label { display:block; margin:14px 0 6px; font-size:13px; color:var(--mut); font-weight:500; }
   #settings input, #settings textarea, #settings select { width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; outline:none; }
   #settings input:focus, #settings textarea:focus { border-color:var(--gold); }
   #settings textarea { min-height:110px; font-family:monospace; font-size:13px; }
-  .row { display:flex; gap:10px; margin-top:18px; }
-  .row button { flex:1; padding:14px; border:none; border-radius:12px; font-size:16px; font-weight:600; color:#1a1206; background:var(--me); }
+  .row { display:flex; gap:10px; margin-top:14px; }
+  .row button { flex:1; padding:14px; border:none; border-radius:12px; font-size:15px; font-weight:600; color:#1a1206; background:var(--me); }
   .row button.gray { background:var(--card); color:var(--ink); border:1px solid var(--line); }
   .row button.red { background:var(--card); color:var(--bad); border:1px solid #4a1f1a; }
-  #custom { position:fixed; inset:0; z-index:50; background:var(--bg); overflow-y:auto; padding:20px; }
+  #custom { position:fixed; inset:0; z-index:50; background:var(--bg); overflow-y:auto; padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); }
   #custom h2, #custom h3 { margin:22px 0 0; font-weight:600; } #custom h2 { margin-top:0; }
   #custom label { display:block; margin:14px 0 6px; font-size:13px; color:var(--mut); font-weight:500; }
   #custom input[type=text], #custom textarea, #custom select { width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; outline:none; }
@@ -94,7 +97,8 @@
   #camShot.busy { animation:pulse 1s infinite; }
   #camAsk.on { background:var(--bad); animation:pulse 1s infinite; }
 
-  .sys .dl { margin-top:8px; padding:8px 14px; border:none; border-radius:20px; background:var(--me); color:#1a1206; font-weight:600; font-size:13px; }
+  .sys .dl { margin-top:8px; margin-right:6px; padding:8px 14px; border:none; border-radius:20px; background:var(--me); color:#1a1206; font-weight:600; font-size:13px; }
+  .sys .dl.alt { background:var(--card); color:var(--ink); border:1px solid var(--line); }
 
   /* ================= PREMIUM LAYER ================= */
   :root { --acc-rgb:211,154,74; --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1); }
@@ -107,7 +111,6 @@
   #bgfx { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
   header, #orbWrap, #chat, footer { position:relative; z-index:1; }
 
-  /* Header: glass + chalti roshni ki lakeer */
   header { background:rgba(11,10,8,.55); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); border-bottom-color:rgba(var(--acc-rgb),.14); animation:dropIn .8s var(--ease) both; }
   header::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(var(--acc-rgb),.95),transparent) no-repeat; background-size:45% 100%; animation:scan 6s linear infinite; }
@@ -126,7 +129,6 @@
   #modeQuick { transition:border-color .3s, box-shadow .3s; }
   #modeQuick:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18); }
 
-  /* Buttons: dabane par spring + ripple */
   header button, footer button, .row button { position:relative; overflow:hidden; transition:transform .35s var(--spring), box-shadow .3s, border-color .3s; }
   header button:active, footer button:active, .row button:active { transform:scale(.88); }
   #setBtn:active { transform:scale(.88) rotate(90deg); }
@@ -138,13 +140,11 @@
   #send.fly { animation:fly .5s var(--ease); }
   @keyframes fly { 40% { transform:translateX(6px) scale(.9) rotate(-12deg); } }
 
-  /* Footer: glass + input glow */
   footer { background:rgba(11,10,8,.6); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); border-top-color:rgba(var(--acc-rgb),.12); animation:riseIn .8s .15s var(--ease) both; }
   @keyframes riseIn { from { transform:translateY(100%); opacity:0; } }
   footer input { transition:border-color .3s, box-shadow .4s var(--ease), background .3s; background:rgba(0,0,0,.5); }
   footer input:focus { box-shadow:0 0 0 3px rgba(var(--acc-rgb),.15), 0 0 26px rgba(var(--acc-rgb),.22); }
 
-  /* Messages: blur se aakar baithna */
   #chat { scroll-behavior:smooth; -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 10px),transparent 100%); mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 10px),transparent 100%); }
   .msg { animation:msgIn .6s var(--ease) both; transform-origin:bottom left; }
   @keyframes msgIn { from { opacity:0; transform:translateY(16px) scale(.92); filter:blur(8px); } }
@@ -161,7 +161,6 @@
   .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
   @keyframes dot { 0%,80%,100% { opacity:.25; transform:translateY(0) scale(.85); } 40% { opacity:1; transform:translateY(-6px) scale(1); } }
 
-  /* Orb */
   #orbWrap { animation:orbIn 1.2s .2s var(--ease) both; }
   @keyframes orbIn { from { opacity:0; transform:scale(.6); filter:blur(10px); } }
   #orb { transition:transform .4s var(--spring); }
@@ -172,7 +171,6 @@
   @keyframes txtIn { from { opacity:0; transform:translateY(6px); letter-spacing:6px; } }
   #orbHint { transition:color .3s; }
 
-  /* Panels: neeche se slide */
   #settings, #custom { animation:panelIn .5s var(--ease) both; }
   @keyframes panelIn { from { opacity:0; transform:translateY(40px) scale(.98); filter:blur(6px); } }
   #settings input, #settings textarea, #settings select, #custom input[type=text], #custom textarea, #custom select { transition:border-color .3s, box-shadow .3s; }
@@ -180,7 +178,6 @@
   #cam:not([hidden]) { animation:camIn .45s var(--ease); }
   @keyframes camIn { from { opacity:0; transform:scale(1.06); } }
 
-  /* Boot: accent rang + warp exit */
   #boot { background:radial-gradient(circle at center, rgba(var(--acc-rgb),.16) 0%, #000 65%) #000; transition:opacity .8s var(--ease), visibility .8s, transform .8s var(--ease), filter .8s; }
   #boot.done { transform:scale(1.25); filter:blur(10px); }
   .r4 { background:conic-gradient(from 0deg, transparent 0 75%, rgba(var(--acc-rgb),.45) 100%); }
@@ -322,21 +319,26 @@
     <button id="closeSet" class="gray">Band karo</button>
   </div>
   <div class="row">
-    <button id="backupBtn" class="gray">📦 Backup download karo</button>
+    <button id="backupBtn" class="gray">📦 Backup download</button>
+    <button id="copyBackupBtn" class="gray">📋 Backup copy</button>
+  </div>
+  <div class="row">
+    <button id="restoreBtn" class="gray">📥 Backup restore</button>
   </div>
   <div class="row">
     <button id="clearMem" class="red">Yaaddasht saaf karo</button>
   </div>
 </div>
 
-<script>
+<script id="appCore">
 // Purana backup andar ho to padh lo, phir code ki saaf copy rakh lo (backup ke liye)
 let BACKUP = null;
 (() => {
   const el = document.getElementById('backupData');
   if (el) { try { BACKUP = JSON.parse(el.textContent); } catch (e) {} el.remove(); }
 })();
-const APP_SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const APP_SRC = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
 
 const FB ='https://my-hotel-211f1-default-rtdb.firebaseio.com';
 const $ = id => document.getElementById(id);
@@ -388,7 +390,6 @@ function lighten(hex) {
   const n = parseInt(hex.slice(1), 16), m = c => Math.round(c + (255 - c) * 0.35);
   return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(m).map(c => c.toString(16).padStart(2, '0')).join('');
 }
-// Canvas ke rang accent se banenge
 const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const mixW = (c, w) => c.map(v => Math.round(v + (255 - v) * w));
 const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
@@ -490,7 +491,7 @@ function addTyping() {
   d.innerHTML = '<i></i><i></i><i></i>';
   return d;
 }
-// Jawab akshar-akshar likhta hua aaye
+
 function typeOut(text) {
   const d = addMsg('bot', '');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { d.textContent = text; return d; }
@@ -505,7 +506,7 @@ function typeOut(text) {
   requestAnimationFrame(step);
   return d;
 }
-// Button dabane par lehar (ripple)
+
 document.addEventListener('pointerdown', e => {
   const b = e.target.closest('header button, footer button, .row button');
   if (!b) return;
@@ -549,7 +550,8 @@ function addYouTube(q) {
 function openSettings() {
   fillVoices();
   FIELDS.forEach(f => $(f).value = get(f));
-  $('memList').textContent = facts.length ? facts.map(f => '• ' + f).join('\n') : 'Abhi kuch yaad nahi';
+  $('memList').textContent = facts.length ? facts.map(f => '• ' + f).join('
+') : 'Abhi kuch yaad nahi';
   $('settings').hidden = false;
 }
 function fillVoices() {
@@ -557,7 +559,7 @@ function fillVoices() {
   if (!sel || !('speechSynthesis' in window)) return;
   const isHi = v => v.lang.toLowerCase().startsWith('hi') ? 1 : 0;
   const vs = speechSynthesis.getVoices().slice().sort((a, b) => (isHi(b) - isHi(a)) || a.name.localeCompare(b.name));
-  sel.innerHTML = '<option value="">Auto (Hindi)</option>' + vs.map(v => '<option value="' + v.name.replace(/"/g, '&quot;') + '">' + v.name + ' (' + v.lang + ')</option>').join('');
+  sel.innerHTML = '<option value="">Auto (Hindi)</option>' + vs.map(v => '<option value="' + escM(v.name) + '">' + escM(v.name) + ' (' + escM(v.lang) + ')</option>').join('');
   sel.value = get('phVoice');
 }
 $('setBtn').onclick = openSettings;
@@ -604,7 +606,8 @@ async function saveMem() {
 // ---------- Devices ----------
 function devices() {
   const map = {};
-  get('devices').split('\n').forEach(line => {
+  get('devices').split('
+').forEach(line => {
     const i = line.indexOf('=');
     if (i > 0) map[line.slice(0, i).trim()] = line.slice(i + 1).trim();
   });
@@ -629,14 +632,16 @@ function sysPrompt() {
   return `Tum ${B} ho, ${U} ke personal assistant. ${U} Sikandrabad, India mein rehta hai.
 Hamesha Hinglish (Roman Hindi) mein jawab do. Jab tak mode ya extra nirdesh kuch aur na kahe, chhota aur seedha rakho (1-3 line).
 Abhi ka mode: "${M.n}" — ${M.p}
-${X ? 'Extra nirdesh (hamesha maano): ' + X + '\n' : ''}Agar ${U} koi nayi personal baat batata hai jo yaad rakhni chahiye, to jawab ke bilkul aakhir mein [[REMEMBER: baat]] likho.
+${X ? 'Extra nirdesh (hamesha maano): ' + X + '
+' : ''}Agar ${U} koi nayi personal baat batata hai jo yaad rakhni chahiye, to jawab ke bilkul aakhir mein [[REMEMBER: baat]] likho.
 Agar ${U} koi device chalane ko kahe, to jawab ke aakhir mein [[DEVICE: naam]] likho.
 Agar ${U} koi tasveer, image ya photo banane ko kahe, to chhota jawab do aur aakhir mein [[IMAGE: english mein detailed description]] likho.
 Agar ${U} YouTube par kuch dhoondhne ya chalane ko kahe, to chhota jawab do aur aakhir mein [[YOUTUBE: search query]] likho. Tum YouTube ke andar pause ya next nahi kar sakte, ye bata dena agar wo maange.
 Agar ${U} apna code, yaaddasht ya sab kuch backup karne, save karne ya pendrive mein daalne ko kahe, to jawab ke aakhir mein [[BACKUP]] likho.
 Sirf ye device naam use karo: ${devs.length ? devs.join(', ') : `(abhi koi device set nahi hai — ${U} ko bata do)`}.
 ${U} ke baare mein jo yaad hai:
-${facts.length ? facts.map(f => '- ' + f).join('\n') : '(abhi kuch nahi)'}`;
+${facts.length ? facts.map(f => '- ' + f).join('
+') : '(abhi kuch nahi)'}`;
 }
 
 async function askGemini(msgs) {
@@ -671,7 +676,6 @@ async function askOpenAIStyle(url, key, model, msgs) {
   return text;
 }
 
-// Pehli fail ho to agli apne aap
 async function askAI(msgs) {
   const tries = [
     ['Gemini', () => askGemini(msgs)],
@@ -689,7 +693,7 @@ async function askAI(msgs) {
 // ---------- Aankh: photo dekh kar batana ----------
 function visionPrompt() {
   return sysPrompt() + `
-Deva ne abhi camera se photo bheji hai. Photo mein jo dikh raha hai use pehchano: cheez, sabzi, masala, dawai ka naam, likha hua text, jo bhi ho.
+${get('cUser') || 'Deva'} ne abhi camera se photo bheji hai. Photo mein jo dikh raha hai use pehchano: cheez, sabzi, masala, dawai ka naam, likha hua text, jo bhi ho.
 1-3 line mein seedha batao. Pakka na ho to saaf bolo ki pakka nahi hai aur kya ho sakta hai.
 Dawai ho to sirf naam aur kis kaam aati hai batao. Kitni leni hai ye mat batao, label padhne ya doctor se poochne ko kaho.`;
 }
@@ -742,17 +746,22 @@ async function askVisionAI(q, b64) {
   throw errs.join(' | ');
 }
 
-// ---------- Jawab process karna ----------
+// ---------- Jawab process karna (multiline-safe string tags) ----------
 async function handleReply(reply) {
-  const remember = [...reply.matchAll(/\[\[REMEMBER:\s*(.+?)\]\]/g)].map(m => m[1].trim());
-  const devs = [...reply.matchAll(/\[\[DEVICE:\s*(.+?)\]\]/g)].map(m => m[1].trim());
+  const remember = [...reply.matchAll(/\[\[REMEMBER:\s*([\s\S]+?)\]\]/g)].map(m => m[1].trim());
+  const devs = [...reply.matchAll(/\[\[DEVICE:\s*([\s\S]+?)\]\]/g)].map(m => m[1].trim());
+  const imgs = [...reply.matchAll(/\[\[IMAGE:\s*([\s\S]+?)\]\]/g)].map(m => m[1].trim());
+  const yts = [...reply.matchAll(/\[\[YOUTUBE:\s*([\s\S]+?)\]\]/g)].map(m => m[1].trim());
   const wantsBackup = /\[\[BACKUP\]\]/.test(reply);
-  const clean = reply.replace(/\[\[(REMEMBER|DEVICE|IMAGE|YOUTUBE):.*?\]\]/g, '').replace(/\[\[BACKUP\]\]/g, '').trim();
+  const clean = reply
+    .replace(/\[\[(REMEMBER|DEVICE|IMAGE|YOUTUBE):\s*[\s\S]*?\]\]/g, '')
+    .replace(/\[\[BACKUP\]\]/g, '')
+    .trim();
   if (wantsBackup) backupAsked = true;
 
   if (clean) { typeOut(clean); speak(clean); }
-  for (const m of reply.matchAll(/\[\[IMAGE:\s*(.+?)\]\]/g)) addImage(m[1].trim());
-  for (const m of reply.matchAll(/\[\[YOUTUBE:\s*(.+?)\]\]/g)) addYouTube(m[1].trim());
+  for (const p of imgs) addImage(p);
+  for (const q of yts) addYouTube(q);
 
   const newFacts = remember.filter(f => !facts.includes(f));
   if (newFacts.length) {
@@ -765,36 +774,94 @@ async function handleReply(reply) {
   return clean;
 }
 
-// ---------- Backup (pendrive ke liye) ----------
+// ---------- Backup (APK / WebView + Browser dono ke liye) ----------
 let backupAsked = false;
 const BACKUP_WORDS = /(backup|back up|pen\s?drive|पेन\s?ड्राइव|पेनड्राइव|बैकअप)/i;
 
-function buildBackup() {
+function getBackupJson() {
   const settings = {};
-  ['gemModel','groqModel','groqVision','orModel','fbId','elVoice','speak'].forEach(k => settings[k] = get(k));
-  const data = { savedAt: new Date().toISOString(), facts: facts, settings: settings };
-  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  ['gemModel','groqModel','groqVision','orModel','fbId','elVoice','speak','cBot','cUser','cAccent','cExtra','cVol','cPitch','cRate','phVoice'].forEach(k => settings[k] = get(k));
+  return JSON.stringify({ savedAt: new Date().toISOString(), facts: facts, modes: modes, settings: settings });
+}
+
+function buildBackup() {
+  const json = getBackupJson().replace(/</g, '\u003c');
   const TAG = 'scr' + 'ipt';
-  const block = '<' + TAG + ' id="backupData" type="application/json">' + json + '</' + TAG + '>\n';
-  const at = APP_SRC.indexOf('<' + TAG + '>');
-  return APP_SRC.slice(0, at) + block + APP_SRC.slice(at);
+  const block = '<' + TAG + ' id="backupData" type="application/json">' + json + '</' + TAG + '>
+';
+  const marker = '<' + TAG + ' id="appCore">';
+  const at = APP_SRC.indexOf(marker);
+  if (at > -1) return APP_SRC.slice(0, at) + block + APP_SRC.slice(at);
+  const fallbackAt = APP_SRC.lastIndexOf('</body>');
+  return fallbackAt > -1 ? APP_SRC.slice(0, fallbackAt) + block + APP_SRC.slice(fallbackAt) : APP_SRC + '
+' + block;
+}
+
+async function copyBackupJson() {
+  const txt = getBackupJson();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      addMsg('sys', '📋 Backup JSON clipboard par copy ho gaya! Kahin bhi paste karke save kar lo.');
+      return;
+    }
+  } catch (e) {}
+  window.prompt('Is backup text ko copy kar lo:', txt);
+}
+
+function restoreBackupFromText(raw) {
+  try {
+    let txt = (raw || '').trim();
+    const m = txt.match(/<script id="backupData"[^>]*>([\s\S]*?)<\/script>/i);
+    if (m) txt = m[1];
+    const data = JSON.parse(txt);
+    Object.entries(data.settings || {}).forEach(([k, v]) => { if (v !== undefined && v !== null) put(k, String(v)); });
+    if (Array.isArray(data.modes) && data.modes.length) { modes = data.modes; saveModes(); }
+    const add = (data.facts || []).filter(f => !facts.includes(f));
+    facts.push(...add);
+    facts = facts.slice(-100);
+    applyCustom(); fillModeSelects(); saveMem();
+    addMsg('sys', `✅ Backup restore ho gaya (${add.length} nayi yaadein wapas aayin).`);
+  } catch (e) {
+    addMsg('sys', '❌ Galat backup format. Sahi JSON ya backup HTML paste karo.');
+  }
 }
 
 function downloadBackup() {
   const name = 'jarvis-backup-' + new Date().toISOString().slice(0, 10) + '.html';
-  const url = URL.createObjectURL(new Blob([buildBackup()], { type: 'text/html' }));
-  const dl = () => { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+  const m = addMsg('sys', `📦 Backup taiyaar: ${name}
+${facts.length} yaadein saved hain.
+(APK/WebView mein download na ho to "Copy JSON" use karo)`);
+
+  const dl = () => {
+    try {
+      const url = URL.createObjectURL(new Blob([buildBackup()], { type: 'text/html' }));
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  };
   dl();
-  const m = addMsg('sys', `📦 Backup taiyaar: ${name}\n${facts.length} yaadein + poora code (API keys nahi).\nFiles app → Downloads → pendrive mein copy karo.`);
+
+  m.appendChild(document.createElement('br'));
   const btn = document.createElement('button');
   btn.className = 'dl';
-  btn.textContent = '⬇️ Download nahi hua? Yahan dabao';
+  btn.textContent = '⬇️ Download';
   btn.onclick = dl;
-  m.appendChild(document.createElement('br'));
   m.appendChild(btn);
+
+  const cbtn = document.createElement('button');
+  cbtn.className = 'dl alt';
+  cbtn.textContent = '📋 Copy JSON (APK)';
+  cbtn.onclick = copyBackupJson;
+  m.appendChild(cbtn);
 }
 
 $('backupBtn').onclick = () => { $('settings').hidden = true; downloadBackup(); };
+$('copyBackupBtn').onclick = () => { $('settings').hidden = true; copyBackupJson(); };
+$('restoreBtn').onclick = () => {
+  const raw = window.prompt('Backup JSON ya backup HTML ka content yahan paste karo:');
+  if (raw) { $('settings').hidden = true; restoreBackupFromText(raw); }
+};
 
 // ---------- Bhejna ----------
 let hist = [];
@@ -821,7 +888,8 @@ async function send(text) {
     wait.remove();
     hist.pop();
     stopVoice();
-    addMsg('sys', '❌ Koi AI nahi chala. ' + e + '\nSettings mein keys check karo.');
+    addMsg('sys', '❌ Koi AI nahi chala. ' + e + '
+Settings mein keys check karo.');
   }
   busy = false;
 }
@@ -852,7 +920,6 @@ function stopVoice() {
   setOrb('off');
 }
 
-// Jaali wala globe (latitude + longitude lines)
 const SPH = [];
 for (let la = -60; la <= 60; la += 30) {
   const p = [], r = Math.cos(la * Math.PI / 180), y = Math.sin(la * Math.PI / 180);
@@ -867,14 +934,12 @@ for (let lo = 0; lo < 180; lo += 22.5) {
   }
   SPH.push(p);
 }
-// Chamakte kan (particles) jo tirchhe gol raaston par ghoomte hain
 const PARTS = Array.from({ length: 320 }, () => ({
   r: 0.75 + Math.random() * 0.75, a: Math.random() * 6.283,
   s: (0.3 + Math.random()) * (Math.random() < 0.5 ? -1 : 1),
   tilt: Math.random() * Math.PI, flat: 0.25 + Math.random() * 0.5,
   sz: 0.5 + Math.random() * 1.6, tw: Math.random() * 6.283
 }));
-// Roshni ki lakeerein (rays)
 const RAYS = Array.from({ length: 16 }, (_, i) => ({
   a: i / 16 * 6.283 + Math.random() * 0.3, l: 0.9 + Math.random() * 0.9,
   sp: (Math.random() - 0.5) * 0.3, ph: Math.random() * 6.283
@@ -889,12 +954,11 @@ function drawOrb(t) {
   x.clearRect(0, 0, S, S);
   const dt = Math.min(50, t - (lastT || t)); lastT = t;
 
-  // Awaaz ke hisaab se level
   let target = 0;
   if (orbState === 'listen') target = speechActive ? 0.45 + Math.random() * 0.55 : 0.1 + 0.05 * Math.sin(t / 300);
   else if (orbState === 'speak') { const lv = audioLevel(); target = lv !== null ? lv : Math.max(bump, 0.35 + Math.random() * 0.5); }
   else if (orbState === 'think') target = 0.18;
-  else target = 0.06 + 0.04 * Math.sin(t / 700); // aaram se saans leta hua
+  else target = 0.06 + 0.04 * Math.sin(t / 700);
   bump *= 0.9;
   level += (target - level) * 0.18;
 
@@ -904,13 +968,11 @@ function drawOrb(t) {
   x.globalCompositeOperation = 'lighter';
   x.lineCap = 'round';
 
-  // 1) Peeche halki naarangi roshni
   let g = x.createRadialGradient(cx, cy, 0, cx, cy, R * 2.2);
   g.addColorStop(0, rgba(ORB.a, 0.25 + level * 0.25));
   g.addColorStop(1, rgba(ORB.a, 0));
   x.fillStyle = g; x.fillRect(0, 0, S, S);
 
-  // 1b) Jarvis HUD: ghoomte arcs, ticks aur sunte waqt lehrein
   const R0 = 78, hudA = 0.28 + level * 0.5;
   x.lineWidth = 1.6;
   x.strokeStyle = rgba(ORB.m, hudA);
@@ -932,7 +994,6 @@ function drawOrb(t) {
     x.strokeStyle = rgba(ORB.l, (long ? 0.55 : 0.22) * (0.6 + hudA));
     x.stroke();
   }
-  // chalta hua scanner bindu
   const sa = t * 0.0012 * spd;
   x.fillStyle = rgba(ORB.w, 0.9);
   x.beginPath(); x.arc(cx + Math.cos(sa) * R0 * 1.6, cy + Math.sin(sa) * R0 * 1.6, 2.4, 0, 6.283); x.fill();
@@ -945,7 +1006,6 @@ function drawOrb(t) {
     }
   }
 
-  // 2) Ghoomta jaali wala globe
   const ry = t * 0.0005 * spd, rx = 0.45 + Math.sin(t * 0.0003) * 0.15;
   const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
   x.lineWidth = 1;
@@ -961,7 +1021,6 @@ function drawOrb(t) {
     x.stroke();
   }
 
-  // 3) Roshni ki lakeerein — awaaz par lambi-chhoti
   for (const r of RAYS) {
     const a = r.a + t * 0.0002 * r.sp * spd;
     const pulse = 0.6 + 0.4 * Math.sin(t * 0.01 + r.ph);
@@ -977,7 +1036,6 @@ function drawOrb(t) {
     x.stroke();
   }
 
-  // 4) Chamakte kan — tirchhe gol raaston par, awaaz par tez aur door
   const boost = 1 + level * 2.5;
   for (const p of PARTS) {
     p.a += p.s * 0.0012 * dt * spd * boost;
@@ -990,7 +1048,6 @@ function drawOrb(t) {
     x.beginPath(); x.arc(X, Y, p.sz * (1 + level * 0.4), 0, 6.283); x.fill();
   }
 
-  // 5) Beech ka dhadakta suraj
   const cr = R * (0.28 + level * 0.14);
   g = x.createRadialGradient(cx, cy, 0, cx, cy, cr * 2.4);
   g.addColorStop(0, rgba(ORB.w, 1));
@@ -1011,7 +1068,7 @@ $('orbWrap').onclick = () => {
   stopVoice();
 };
 
-// ---------- Awaaz ka level (gola asli awaaz par hile) ----------
+// ---------- Awaaz ka level ----------
 let audioCtx = null, analyser = null, curAudio = null, speakId = 0;
 function unlockAudio() {
   try {
@@ -1038,7 +1095,6 @@ function stopSpeaking() {
   if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
 }
 
-// ElevenLabs ki awaaz
 async function speakEleven(text, id, done) {
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(get('elVoice'))}?output_format=mp3_44100_128`, {
     method: 'POST',
@@ -1047,7 +1103,7 @@ async function speakEleven(text, id, done) {
   });
   if (!r.ok) throw (r.status === 401 ? 'key galat hai' : r.status === 402 || r.status === 429 ? 'free limit khatam' : 'error ' + r.status);
   const blob = await r.blob();
-  if (id !== speakId) return; // beech mein band kar diya gaya
+  if (id !== speakId) return;
   const a = new Audio(URL.createObjectURL(blob));
   curAudio = a;
   a.volume = vVol();
@@ -1059,7 +1115,6 @@ async function speakEleven(text, id, done) {
   await a.play();
 }
 
-// Phone ki apni awaaz
 function speakBrowser(text, done) {
   if (!('speechSynthesis' in window)) { done(); return; }
   const u = new SpeechSynthesisUtterance(text);
@@ -1081,7 +1136,7 @@ async function speak(text) {
   if (get('speak') !== 'on') return;
   stopSpeaking();
   const id = speakId;
-  const clean = text.replace(/[*#_`]/g, '');
+  const clean = text.replace(/[*#`]/g, '');
   if (voiceMode) {
     setOrb('speak');
     clearTimeout(speakTimer);
@@ -1105,7 +1160,7 @@ function orbError(msg) {
   $('orbTxt').textContent = msg;
   orbState = 'listen';
   clearTimeout(speakTimer);
-  speakTimer = setTimeout(stopVoice, 3500);
+  speakTimer = setTimeout(stopVoice, 3800);
 }
 
 function startListening() {
@@ -1113,7 +1168,11 @@ function startListening() {
   stopSpeaking();
   voiceMode = true;
   setOrb('listen');
-  if (!SR) { orbError('Mic support nahi — Chrome mein https par kholo'); return; }
+  if (!SR) {
+    orbError('Is APK WebView mein voice mic support nahi hai — neeche type karke bolo.');
+    $('txt').focus();
+    return;
+  }
   let got = false;
   rec = new SR();
   rec.lang = 'hi-IN';
@@ -1126,13 +1185,14 @@ function startListening() {
     if (!got) stopVoice();
   };
   rec.onerror = e => {
-    got = true; // onend ko turant band karne se roko
+    got = true;
     if (e.error === 'aborted') { stopVoice(); return; }
     const why = {
-      'not-allowed': 'Mic ki permission nahi mili — Allow karo / https par kholo',
-      'no-speech': 'Kuch suna nahi — dobara 🎤 dabao',
+      'not-allowed': 'Mic permission nahi mili — App Info > Permissions > Microphone Allow karo',
+      'no-speech': 'Kuch suna nahi — dobara gole par tap karo',
       'network': 'Internet nahi hai',
-      'audio-capture': 'Mic nahi mila'
+      'audio-capture': 'Mic nahi mila',
+      'service-not-allowed': 'Google Speech service disabled hai'
     }[e.error] || ('Mic error: ' + e.error);
     orbError(why);
   };
@@ -1142,7 +1202,8 @@ function startListening() {
 
 // ---------- Camera ----------
 let camStream = null, camFacing = 'environment';
-const CAM_HELP = 'Kisi cheez ki taraf camera karo.\nGol button = "ye kya hai?"   🎤 = bolkar kuch bhi poochho';
+const CAM_HELP = 'Kisi cheez ki taraf camera karo.
+Gol button = "ye kya hai?"   🎤 = bolkar kuch bhi poochho';
 
 async function startCam() {
   stopCamStream();
@@ -1151,8 +1212,7 @@ async function startCam() {
     $('camVid').srcObject = camStream;
   } catch (e) {
     $('camAns').textContent = '❌ Camera nahi khula: ' +
-      (e && e.name === 'NotAllowedError' ? 'camera ki permission do' : (e && e.message) || 'pata nahi kyon') +
-      '\n(Chrome mein https link par kholna zaroori hai)';
+      (e && e.name === 'NotAllowedError' ? 'App Info > Permissions mein Camera Allow karo' : (e && e.message) || 'pata nahi kyon');
   }
 }
 function stopCamStream() {
@@ -1164,7 +1224,7 @@ async function openCam() {
   $('cam').hidden = false;
   $('camAns').textContent = CAM_HELP;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    $('camAns').textContent = '❌ Is jagah camera nahi chalega. Chrome mein https link par kholo.';
+    $('camAns').textContent = '❌ Is APK WebView mein camera support nahi hai.';
     return;
   }
   await startCam();
@@ -1202,7 +1262,8 @@ async function lookAndTell(q) {
     $('camAns').textContent = clean || '✅';
     hist.push({ role: 'user', content: '[camera se photo] ' + q }, { role: 'assistant', content: clean });
   } catch (e) {
-    $('camAns').textContent = '❌ Dekh nahi paya. ' + e + '\nSettings mein Gemini key check karo.';
+    $('camAns').textContent = '❌ Dekh nahi paya. ' + e + '
+Settings mein Gemini key check karo.';
   }
   $('camShot').classList.remove('busy');
   busy = false;
@@ -1213,7 +1274,7 @@ $('camClose').onclick = closeCam;
 $('camShot').onclick = () => { unlockAudio(); lookAndTell(); };
 $('camFlip').onclick = () => { camFacing = camFacing === 'environment' ? 'user' : 'environment'; startCam(); };
 $('camAsk').onclick = () => {
-  if (!SR) { $('camAns').textContent = 'Mic support nahi — Chrome mein https par kholo'; return; }
+  if (!SR) { $('camAns').textContent = 'Is APK WebView mein voice mic support nahi hai'; return; }
   unlockAudio();
   stopSpeaking();
   const r = new SR();
@@ -1259,7 +1320,6 @@ $('camAsk').onclick = () => {
   const memOrTimeout = Promise.race([loadMem(), new Promise(r => setTimeout(r, 6000))]);
   await Promise.all([memOrTimeout, bootWait]);
   $('boot').classList.add('done');
-  // Pendrive wale backup se khola gaya ho to yaadein aur settings wapas lao
   if (BACKUP) {
     let set = false;
     try {
