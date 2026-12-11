@@ -96,10 +96,108 @@
 
   .sys .dl { margin-top:8px; padding:8px 14px; border:none; border-radius:20px; background:var(--me); color:#1a1206; font-weight:600; font-size:13px; }
 
+  /* ================= PREMIUM LAYER ================= */
+  :root { --acc-rgb:211,154,74; --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1); }
+  #bgAura { position:fixed; inset:-25%; z-index:0; pointer-events:none;
+    background:radial-gradient(38% 32% at 22% 18%, rgba(var(--acc-rgb),.16), transparent 70%),
+               radial-gradient(34% 30% at 82% 78%, rgba(var(--acc-rgb),.11), transparent 70%),
+               radial-gradient(30% 26% at 70% 25%, rgba(var(--acc-rgb),.06), transparent 70%);
+    filter:blur(24px); animation:aura 22s ease-in-out infinite alternate; }
+  @keyframes aura { 50% { transform:translate(3%,-4%) rotate(6deg) scale(1.08); } 100% { transform:translate(-3%,3%) rotate(-5deg) scale(1.12); } }
+  #bgfx { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  header, #orbWrap, #chat, footer { position:relative; z-index:1; }
+
+  /* Header: glass + chalti roshni ki lakeer */
+  header { background:rgba(11,10,8,.55); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); border-bottom-color:rgba(var(--acc-rgb),.14); animation:dropIn .8s var(--ease) both; }
+  header::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(var(--acc-rgb),.95),transparent) no-repeat; background-size:45% 100%; animation:scan 6s linear infinite; }
+  @keyframes scan { from { background-position:-100% 0; } to { background-position:200% 0; } }
+  @keyframes dropIn { from { transform:translateY(-100%); opacity:0; } }
+  header h1 { display:flex; align-items:center; gap:8px; }
+  .tIcon { display:inline-block; animation:bob 4s ease-in-out infinite; filter:drop-shadow(0 0 8px rgba(var(--acc-rgb),.5)); }
+  @keyframes bob { 50% { transform:translateY(-3px) rotate(-6deg); } }
+  .tName { background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--gold2) 50%,var(--ink) 60%,var(--ink) 100%); background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shine 5s linear infinite; }
+  @keyframes shine { from { background-position:150% 0; } to { background-position:-100% 0; } }
+  header h1::after { display:none; }
+  header h1 .tName::after { content:""; display:block; height:2px; margin-top:4px; border-radius:2px; width:28px;
+    background:linear-gradient(90deg,var(--gold),var(--gold2)); box-shadow:0 0 10px rgba(var(--acc-rgb),.8); animation:grow 1.2s .6s var(--ease) both; }
+  @keyframes grow { from { width:0; } }
+  #modeQuick { transition:border-color .3s, box-shadow .3s; }
+  #modeQuick:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18); }
+
+  /* Buttons: dabane par spring + ripple */
+  header button, footer button, .row button { position:relative; overflow:hidden; transition:transform .35s var(--spring), box-shadow .3s, border-color .3s; }
+  header button:active, footer button:active, .row button:active { transform:scale(.88); }
+  #setBtn:active { transform:scale(.88) rotate(90deg); }
+  #custBtn:active { transform:scale(.88) rotate(-12deg); }
+  .ripple { position:absolute; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 60%); transform:scale(0); animation:rip .7s var(--ease) forwards; }
+  @keyframes rip { to { transform:scale(1); opacity:0; } }
+  #send { animation:breathe 3s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow:0 0 28px rgba(var(--acc-rgb),.55), 0 0 0 6px rgba(var(--acc-rgb),.08); } }
+  #send.fly { animation:fly .5s var(--ease); }
+  @keyframes fly { 40% { transform:translateX(6px) scale(.9) rotate(-12deg); } }
+
+  /* Footer: glass + input glow */
+  footer { background:rgba(11,10,8,.6); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); border-top-color:rgba(var(--acc-rgb),.12); animation:riseIn .8s .15s var(--ease) both; }
+  @keyframes riseIn { from { transform:translateY(100%); opacity:0; } }
+  footer input { transition:border-color .3s, box-shadow .4s var(--ease), background .3s; background:rgba(0,0,0,.5); }
+  footer input:focus { box-shadow:0 0 0 3px rgba(var(--acc-rgb),.15), 0 0 26px rgba(var(--acc-rgb),.22); }
+
+  /* Messages: blur se aakar baithna */
+  #chat { scroll-behavior:smooth; -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 10px),transparent 100%); mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 10px),transparent 100%); }
+  .msg { animation:msgIn .6s var(--ease) both; transform-origin:bottom left; }
+  @keyframes msgIn { from { opacity:0; transform:translateY(16px) scale(.92); filter:blur(8px); } }
+  .user { transform-origin:bottom right; position:relative; overflow:hidden; box-shadow:0 8px 26px rgba(var(--acc-rgb),.28); }
+  .user::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%); transform:translateX(-120%); animation:sheen 1.1s .25s var(--ease) forwards; pointer-events:none; }
+  @keyframes sheen { to { transform:translateX(120%); } }
+  .bot { background:linear-gradient(160deg,rgba(var(--acc-rgb),.07),rgba(255,255,255,.015) 45%), var(--bot); border-color:rgba(var(--acc-rgb),.16); box-shadow:0 4px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04); }
+  .bot.live::after { content:""; display:inline-block; width:2px; height:1.05em; margin-left:2px; vertical-align:-3px; background:var(--gold2); box-shadow:0 0 8px var(--gold2); animation:blink .7s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .sys { animation:sysIn .5s var(--ease) both; border:1px solid rgba(var(--acc-rgb),.12); }
+  @keyframes sysIn { from { opacity:0; transform:scale(.85); } }
+  .typing { display:flex; gap:6px; padding:16px 18px; }
+  .typing i { width:7px; height:7px; border-radius:50%; background:var(--gold2); box-shadow:0 0 8px var(--gold2); animation:dot 1.2s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
+  @keyframes dot { 0%,80%,100% { opacity:.25; transform:translateY(0) scale(.85); } 40% { opacity:1; transform:translateY(-6px) scale(1); } }
+
+  /* Orb */
+  #orbWrap { animation:orbIn 1.2s .2s var(--ease) both; }
+  @keyframes orbIn { from { opacity:0; transform:scale(.6); filter:blur(10px); } }
+  #orb { transition:transform .4s var(--spring); }
+  #orbWrap:active #orb { transform:scale(.94); }
+  #orbTxt { color:var(--gold2); text-shadow:none; background:linear-gradient(90deg,var(--gold2) 0%,var(--gold2) 35%,#fff 50%,var(--gold2) 65%,var(--gold2) 100%); background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 10px rgba(var(--acc-rgb),.6)); animation:shine 3.5s linear infinite; }
+  #orbTxt.swap { animation:shine 3.5s linear infinite, txtIn .45s var(--ease); }
+  @keyframes txtIn { from { opacity:0; transform:translateY(6px); letter-spacing:6px; } }
+  #orbHint { transition:color .3s; }
+
+  /* Panels: neeche se slide */
+  #settings, #custom { animation:panelIn .5s var(--ease) both; }
+  @keyframes panelIn { from { opacity:0; transform:translateY(40px) scale(.98); filter:blur(6px); } }
+  #settings input, #settings textarea, #settings select, #custom input[type=text], #custom textarea, #custom select { transition:border-color .3s, box-shadow .3s; }
+  #settings input:focus, #settings textarea:focus, #custom input:focus, #custom textarea:focus { box-shadow:0 0 0 3px rgba(var(--acc-rgb),.15); border-color:var(--gold); }
+  #cam:not([hidden]) { animation:camIn .45s var(--ease); }
+  @keyframes camIn { from { opacity:0; transform:scale(1.06); } }
+
+  /* Boot: accent rang + warp exit */
+  #boot { background:radial-gradient(circle at center, rgba(var(--acc-rgb),.16) 0%, #000 65%) #000; transition:opacity .8s var(--ease), visibility .8s, transform .8s var(--ease), filter .8s; }
+  #boot.done { transform:scale(1.25); filter:blur(10px); }
+  .r4 { background:conic-gradient(from 0deg, transparent 0 75%, rgba(var(--acc-rgb),.45) 100%); }
+  .r5 { box-shadow:0 0 30px rgba(var(--acc-rgb),.6), 0 0 60px rgba(var(--acc-rgb),.3); }
+  .bootName { background:linear-gradient(90deg,var(--ink) 35%,var(--gold2) 50%,var(--ink) 65%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:fadeUp 1s .9s both, shine 2.5s 1.2s linear infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+
   #memList { font-size:13px; color:var(--ink); background:var(--card); border:1px solid var(--line); padding:10px; border-radius:12px; max-height:150px; overflow-y:auto; white-space:pre-wrap; }
 </style>
 </head>
 <body>
+
+<div id="bgAura"></div>
+<canvas id="bgfx"></canvas>
 
 <div id="boot">
   <div class="core">
@@ -116,7 +214,7 @@
 </div>
 
 <header>
-  <h1 id="appTitle">🤖 Mera Assistant</h1>
+  <h1 id="appTitle"><span class="tIcon">🤖</span><span class="tName">Mera Assistant</span></h1>
   <div style="display:flex;gap:8px;align-items:center"><select id="modeQuick" aria-label="Mode"></select><button id="custBtn" aria-label="Customize">🎛️</button><button id="setBtn" aria-label="Settings">⚙️</button></div>
 </header>
 
@@ -290,11 +388,19 @@ function lighten(hex) {
   const n = parseInt(hex.slice(1), 16), m = c => Math.round(c + (255 - c) * 0.35);
   return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(m).map(c => c.toString(16).padStart(2, '0')).join('');
 }
+// Canvas ke rang accent se banenge
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const mixW = (c, w) => c.map(v => Math.round(v + (255 - v) * w));
+const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+const ORB = { a: [211, 154, 74], m: [220, 175, 110], l: [240, 215, 175], w: [252, 247, 240] };
 function applyCustom() {
   const c = /^#[0-9a-f]{6}$/i.test(get('cAccent')) ? get('cAccent') : '#d39a4a', c2 = lighten(c), r = document.documentElement.style;
-  r.setProperty('--gold', c); r.setProperty('--gold2', c2); r.setProperty('--me', 'linear-gradient(135deg,' + c + ',' + c2 + ')');
+  r.setProperty('--gold', c); r.setProperty('--gold2', c2);
+  const rgb = hexRgb(c);
+  r.setProperty('--acc-rgb', rgb.join(','));
+  ORB.a = rgb; ORB.m = mixW(rgb, .25); ORB.l = mixW(rgb, .6); ORB.w = mixW(rgb, .92); r.setProperty('--me', 'linear-gradient(135deg,' + c + ',' + c2 + ')');
   const B = get('cBot') || 'Jarvis', U = get('cUser') || 'Deva';
-  $('appTitle').textContent = '🤖 ' + B;
+  $('appTitle').querySelector('.tName').textContent = B;
   $('bootName').textContent = 'Namaste, ' + U;
   if ($('orbHint')) $('orbHint').textContent = onlineTxt();
   document.title = B;
@@ -377,6 +483,39 @@ function addMsg(type, text) {
   $('chat').scrollTop = $('chat').scrollHeight;
   return d;
 }
+
+function addTyping() {
+  const d = addMsg('bot', '');
+  d.classList.add('typing');
+  d.innerHTML = '<i></i><i></i><i></i>';
+  return d;
+}
+// Jawab akshar-akshar likhta hua aaye
+function typeOut(text) {
+  const d = addMsg('bot', '');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { d.textContent = text; return d; }
+  d.classList.add('live');
+  const ch = [...text], total = Math.min(1800, Math.max(350, ch.length * 22)), t0 = performance.now();
+  const step = now => {
+    const n = Math.min(ch.length, Math.ceil(ch.length * (now - t0) / total));
+    d.textContent = ch.slice(0, n).join('');
+    $('chat').scrollTop = $('chat').scrollHeight;
+    if (n < ch.length) requestAnimationFrame(step); else d.classList.remove('live');
+  };
+  requestAnimationFrame(step);
+  return d;
+}
+// Button dabane par lehar (ripple)
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('header button, footer button, .row button');
+  if (!b) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+  const i = document.createElement('span');
+  i.className = 'ripple';
+  i.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+  b.appendChild(i);
+  setTimeout(() => i.remove(), 750);
+});
 
 // ---------- Tasveer aur YouTube ----------
 function addImage(p) {
@@ -495,7 +634,7 @@ Agar ${U} koi device chalane ko kahe, to jawab ke aakhir mein [[DEVICE: naam]] l
 Agar ${U} koi tasveer, image ya photo banane ko kahe, to chhota jawab do aur aakhir mein [[IMAGE: english mein detailed description]] likho.
 Agar ${U} YouTube par kuch dhoondhne ya chalane ko kahe, to chhota jawab do aur aakhir mein [[YOUTUBE: search query]] likho. Tum YouTube ke andar pause ya next nahi kar sakte, ye bata dena agar wo maange.
 Agar ${U} apna code, yaaddasht ya sab kuch backup karne, save karne ya pendrive mein daalne ko kahe, to jawab ke aakhir mein [[BACKUP]] likho.
-Sirf ye device naam use karo: ${devs.length ? devs.join(', ') : '(abhi koi device set nahi hai — ${U} ko bata do)'}.
+Sirf ye device naam use karo: ${devs.length ? devs.join(', ') : `(abhi koi device set nahi hai — ${U} ko bata do)`}.
 ${U} ke baare mein jo yaad hai:
 ${facts.length ? facts.map(f => '- ' + f).join('\n') : '(abhi kuch nahi)'}`;
 }
@@ -611,7 +750,7 @@ async function handleReply(reply) {
   const clean = reply.replace(/\[\[(REMEMBER|DEVICE|IMAGE|YOUTUBE):.*?\]\]/g, '').replace(/\[\[BACKUP\]\]/g, '').trim();
   if (wantsBackup) backupAsked = true;
 
-  if (clean) { addMsg('bot', clean); speak(clean); }
+  if (clean) { typeOut(clean); speak(clean); }
   for (const m of reply.matchAll(/\[\[IMAGE:\s*(.+?)\]\]/g)) addImage(m[1].trim());
   for (const m of reply.matchAll(/\[\[YOUTUBE:\s*(.+?)\]\]/g)) addYouTube(m[1].trim());
 
@@ -668,7 +807,7 @@ async function send(text) {
   $('txt').value = '';
   addMsg('user', text);
   hist.push({ role: 'user', content: text });
-  const wait = addMsg('bot', '...');
+  const wait = addTyping();
   if (voiceMode) setOrb('think');
   backupAsked = false;
   try {
@@ -687,7 +826,11 @@ async function send(text) {
   busy = false;
 }
 
-$('send').onclick = () => { unlockAudio(); send($('txt').value); };
+$('send').onclick = () => {
+  unlockAudio();
+  const b = $('send'); b.classList.remove('fly'); void b.offsetWidth; b.classList.add('fly');
+  send($('txt').value);
+};
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') { unlockAudio(); send($('txt').value); } });
 
 // ---------- Orb animation (sunte / sochte / bolte waqt) ----------
@@ -697,7 +840,8 @@ const ORB_TXT = { listen: 'Sun raha hoon...', think: 'Soch raha hoon...', speak:
 function setOrb(s) {
   orbState = s;
   $('orbWrap').classList.toggle('active', s !== 'off');
-  $('orbTxt').textContent = s === 'off' ? 'Tap karke bolo' : ORB_TXT[s];
+  const nt = s === 'off' ? 'Tap karke bolo' : ORB_TXT[s], ot = $('orbTxt');
+  if (ot.textContent !== nt) { ot.textContent = nt; ot.classList.remove('swap'); void ot.offsetWidth; ot.classList.add('swap'); }
   $('orbHint').textContent = s === 'off' ? onlineTxt() : 'BAND KARNE KE LIYE TAP KARO';
   if (!orbRAF) orbRAF = requestAnimationFrame(drawOrb);
 }
@@ -762,9 +906,44 @@ function drawOrb(t) {
 
   // 1) Peeche halki naarangi roshni
   let g = x.createRadialGradient(cx, cy, 0, cx, cy, R * 2.2);
-  g.addColorStop(0, `rgba(255,120,0,${0.25 + level * 0.25})`);
-  g.addColorStop(1, 'rgba(255,80,0,0)');
+  g.addColorStop(0, rgba(ORB.a, 0.25 + level * 0.25));
+  g.addColorStop(1, rgba(ORB.a, 0));
   x.fillStyle = g; x.fillRect(0, 0, S, S);
+
+  // 1b) Jarvis HUD: ghoomte arcs, ticks aur sunte waqt lehrein
+  const R0 = 78, hudA = 0.28 + level * 0.5;
+  x.lineWidth = 1.6;
+  x.strokeStyle = rgba(ORB.m, hudA);
+  const ARCS = [[1.42, 0.0005, [[0, 1.1], [1.5, 2.3], [3.2, 4.8]]], [1.6, -0.0003, [[0.4, 2.6], [3.5, 5.7]]]];
+  for (const [k, sp, segs] of ARCS) {
+    const rot = t * sp * spd;
+    for (const [a0, a1] of segs) { x.beginPath(); x.arc(cx, cy, R0 * k, a0 + rot, a1 + rot); x.stroke(); }
+  }
+  const tr = R0 * 1.8, trot = -t * 0.0001 * spd;
+  for (const long of [false, true]) {
+    x.beginPath();
+    for (let i = 0; i < 72; i++) {
+      if ((i % 6 === 0) !== long) continue;
+      const a = i / 72 * 6.283 + trot, in_ = tr - (long ? 9 : 4);
+      x.moveTo(cx + Math.cos(a) * tr, cy + Math.sin(a) * tr);
+      x.lineTo(cx + Math.cos(a) * in_, cy + Math.sin(a) * in_);
+    }
+    x.lineWidth = long ? 1.5 : 1;
+    x.strokeStyle = rgba(ORB.l, (long ? 0.55 : 0.22) * (0.6 + hudA));
+    x.stroke();
+  }
+  // chalta hua scanner bindu
+  const sa = t * 0.0012 * spd;
+  x.fillStyle = rgba(ORB.w, 0.9);
+  x.beginPath(); x.arc(cx + Math.cos(sa) * R0 * 1.6, cy + Math.sin(sa) * R0 * 1.6, 2.4, 0, 6.283); x.fill();
+  if (orbState === 'listen' || orbState === 'speak') {
+    for (let k = 0; k < 3; k++) {
+      const ph = ((t / (orbState === 'listen' ? 1500 : 900)) + k / 3) % 1;
+      x.strokeStyle = rgba(ORB.a, (1 - ph) * (0.35 + level * 0.4));
+      x.lineWidth = 2.5 * (1 - ph) + 0.4;
+      x.beginPath(); x.arc(cx, cy, R0 * (1 + ph * 1.05), 0, 6.283); x.stroke();
+    }
+  }
 
   // 2) Ghoomta jaali wala globe
   const ry = t * 0.0005 * spd, rx = 0.45 + Math.sin(t * 0.0003) * 0.15;
@@ -778,7 +957,7 @@ function drawOrb(t) {
       const X = cx + x1 * R, Y = cy + y2 * R;
       i ? x.lineTo(X, Y) : x.moveTo(X, Y);
     });
-    x.strokeStyle = `rgba(255,150,40,${0.35 + level * 0.35})`;
+    x.strokeStyle = rgba(ORB.m, 0.35 + level * 0.35);
     x.stroke();
   }
 
@@ -788,8 +967,8 @@ function drawOrb(t) {
     const pulse = 0.6 + 0.4 * Math.sin(t * 0.01 + r.ph);
     const len = R * (0.5 + r.l * (0.35 + level * 1.1 * pulse));
     const gx = x.createLinearGradient(cx, cy, cx + Math.cos(a) * len, cy + Math.sin(a) * len);
-    gx.addColorStop(0, 'rgba(255,220,150,0.9)');
-    gx.addColorStop(1, 'rgba(255,100,0,0)');
+    gx.addColorStop(0, rgba(ORB.l, 0.9));
+    gx.addColorStop(1, rgba(ORB.a, 0));
     x.strokeStyle = gx;
     x.lineWidth = 1.5 + level * 1.5;
     x.beginPath();
@@ -807,17 +986,17 @@ function drawOrb(t) {
     const ct = Math.cos(p.tilt), st = Math.sin(p.tilt);
     const X = cx + ex * ct - ey * st, Y = cy + ex * st + ey * ct;
     const al = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.006 + p.tw));
-    x.fillStyle = `rgba(255,${170 + (p.sz * 30 | 0)},70,${al})`;
+    x.fillStyle = rgba(p.sz > 1.2 ? ORB.l : ORB.m, al);
     x.beginPath(); x.arc(X, Y, p.sz * (1 + level * 0.4), 0, 6.283); x.fill();
   }
 
   // 5) Beech ka dhadakta suraj
   const cr = R * (0.28 + level * 0.14);
   g = x.createRadialGradient(cx, cy, 0, cx, cy, cr * 2.4);
-  g.addColorStop(0, 'rgba(255,255,240,1)');
-  g.addColorStop(0.25, 'rgba(255,230,120,0.95)');
-  g.addColorStop(0.5, 'rgba(255,140,0,0.55)');
-  g.addColorStop(1, 'rgba(255,80,0,0)');
+  g.addColorStop(0, rgba(ORB.w, 1));
+  g.addColorStop(0.25, rgba(ORB.l, 0.95));
+  g.addColorStop(0.5, rgba(ORB.a, 0.55));
+  g.addColorStop(1, rgba(ORB.a, 0));
   x.fillStyle = g;
   x.beginPath(); x.arc(cx, cy, cr * 2.4, 0, 6.283); x.fill();
   x.globalCompositeOperation = 'source-over';
@@ -1045,6 +1224,33 @@ $('camAsk').onclick = () => {
   r.onresult = e => lookAndTell(e.results[0][0].transcript);
   try { r.start(); } catch (e) {}
 };
+
+// ---------- Peeche udte chamakte kan ----------
+(() => {
+  const c = $('bgfx');
+  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const x = c.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const P = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.4, v: 0.00002 + Math.random() * 0.00007, dr: (Math.random() - 0.5) * 0.00003, tw: Math.random() * 6.283 }));
+  const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; };
+  size(); addEventListener('resize', size);
+  let last = 0;
+  const f = t => {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y -= p.v * dt; p.x += p.dr * dt;
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      const a = 0.12 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.0018 + p.tw));
+      x.fillStyle = rgba(ORB.l, a);
+      x.shadowColor = rgba(ORB.a, a); x.shadowBlur = 6;
+      x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, 6.283); x.fill();
+    }
+    requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+})();
 
 // ---------- Shuru ----------
 (async () => {
