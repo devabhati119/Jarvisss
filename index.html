@@ -274,8 +274,8 @@ async function saveMem() {
   const wk = get('wk');
   if (!get('fbId') || !wk) { addMsg('sys', 'Settings mein Firebase id aur secret key daalo, tabhi yaad save hoga'); return; }
   try {
-    const r = await fetch(memUrl(), { method: 'PUT', body: JSON.stringify({ wk: wk, facts: facts }) });
-    if (!r.ok) addMsg('sys', 'Yaad save nahi hua (secret key galat ho sakti hai)');
+    const r = await fetch(`${FB}/assistant/${encodeURIComponent(get('fbId'))}.json`, { method: 'PUT', body: JSON.stringify({ wk: wk, data: { facts: facts, ts: Date.now() } }) });
+    if (!r.ok) addMsg('sys', 'Yaad save nahi hua (error ' + r.status + '): Firebase Rules ya secret key check karo');
   } catch (e) {
     addMsg('sys', 'Yaad save nahi hua (internet?)');
   }
