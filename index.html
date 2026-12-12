@@ -301,6 +301,47 @@
   .msg.act .ar { margin-left:auto; color:var(--gold2); font-size:18px; animation:nudge 1.4s ease-in-out infinite; }
   @keyframes nudge { 50% { transform:translateX(4px); } }
 
+  /* ================= VIDEO PLAYER ================= */
+  #player { position:fixed; inset:0; z-index:65; display:flex; flex-direction:column; overflow:hidden; background:#020304; }
+  #player[hidden] { display:none; }
+  #player:not([hidden]) { animation:plIn .55s var(--ease) both; }
+  @keyframes plIn { from { opacity:0; transform:translateY(60px) scale(.96); filter:blur(8px); } }
+  #plBg { position:absolute; inset:-30px; background:center/cover no-repeat; filter:blur(46px) saturate(1.6) brightness(.55); transform:scale(1.2); transition:background-image .6s, opacity .6s; opacity:.9; }
+  #player::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.2) 30%,rgba(0,0,0,.88)); }
+  #player > * { position:relative; z-index:1; }
+  #plTop { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px 8px; z-index:2; }
+  #plTop button, #plCtl button { display:grid; place-items:center; padding:0; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-radius:50%; transition:transform .3s var(--spring), background .3s; }
+  #plTop button { width:44px; height:44px; flex-shrink:0; }
+  #plTop button:active, #plCtl button:active { transform:scale(.86); }
+  #plTitle { flex:1; min-width:0; display:flex; align-items:center; gap:9px; justify-content:center; padding:10px 16px; border-radius:30px; font-size:12px; font-weight:600; letter-spacing:2.5px; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  #plTitleTx { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #plStage { padding:10px 14px 4px; perspective:900px; }
+  #plFrame { position:relative; width:100%; aspect-ratio:16/9; border-radius:22px; overflow:hidden; background:#000; box-shadow:0 24px 70px rgba(0,0,0,.7), 0 0 50px rgba(var(--acc-rgb),.28); animation:frameIn .8s .15s var(--ease) both; }
+  @keyframes frameIn { from { opacity:0; transform:rotateX(14deg) scale(.9); } }
+  #plFrame::before { content:""; position:absolute; inset:-2px; z-index:3; border-radius:24px; pointer-events:none; padding:2px; background:conic-gradient(from 0deg,transparent 0 60%,var(--gold2) 85%,transparent); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:spin 4s linear infinite; }
+  #plHolder, #plHolder iframe { position:absolute; inset:0; width:100%; height:100%; border:0; z-index:1; }
+  #plLoad { position:absolute; inset:0; z-index:0; display:flex; align-items:center; justify-content:center; gap:8px; }
+  #plLoad i { width:9px; height:9px; border-radius:50%; background:var(--gold2); box-shadow:0 0 10px var(--gold2); animation:dot 1.2s infinite ease-in-out; }
+  #plLoad i:nth-child(2) { animation-delay:.15s; } #plLoad i:nth-child(3) { animation-delay:.3s; }
+  #plInfo { padding:12px 20px 2px; animation:cardIn .7s .3s var(--ease) both; }
+  #plInfo b { display:block; font-size:17px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #plInfo small { display:block; margin-top:3px; font-size:12.5px; color:var(--mut); }
+  #plCtl { display:flex; justify-content:center; align-items:center; gap:22px; padding:12px 0 8px; animation:cardIn .7s .4s var(--ease) both; }
+  #plCtl button { width:54px; height:54px; }
+  #plCtl #plPlay { width:68px; height:68px; color:#10161a; background:var(--me); border:none; box-shadow:0 0 0 5px rgba(var(--acc-rgb),.2), 0 10px 34px rgba(var(--acc-rgb),.6); }
+  #plListHead { padding:8px 20px 6px; font-size:11px; letter-spacing:3px; color:var(--mut); }
+  #plList { flex:1; overflow-y:auto; padding:2px 14px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px; }
+  .plItem { display:flex; gap:12px; align-items:center; padding:8px; border-radius:16px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); cursor:pointer; text-align:left; color:var(--ink); animation:cardIn .6s var(--ease) both; animation-delay:calc(var(--i,0) * 60ms + 450ms); transition:transform .3s var(--spring), border-color .3s, background .3s; }
+  .plItem:active { transform:scale(.97); }
+  .plItem.on { border-color:var(--gold); background:rgba(var(--acc-rgb),.14); box-shadow:0 0 22px rgba(var(--acc-rgb),.25); }
+  .plItem img { width:112px; aspect-ratio:16/9; object-fit:cover; border-radius:11px; background:#111; flex-shrink:0; }
+  .plItem span { min-width:0; }
+  .plItem b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13.5px; font-weight:600; line-height:1.35; }
+  .plItem small { display:block; margin-top:4px; font-size:11.5px; color:var(--mut); }
+  .plMsg { padding:18px; text-align:center; font-size:13.5px; line-height:1.6; color:var(--mut); }
+  .plMsg a { display:inline-block; margin-top:10px; padding:10px 18px; border-radius:22px; background:var(--me); color:#10161a; font-weight:600; text-decoration:none; }
+  #player.fs #plTop, #player.fs #plInfo, #player.fs #plCtl, #player.fs #plListHead, #player.fs #plList { display:none; }
+
   #memList { font-size:13px; color:var(--ink); background:var(--card); border:1px solid var(--line); padding:10px; border-radius:12px; max-height:150px; overflow-y:auto; white-space:pre-wrap; }
 </style>
 </head>
@@ -357,6 +398,24 @@
   </div>
 </div>
 
+<div id="player" hidden>
+  <div id="plBg"></div>
+  <div id="plTop">
+    <button id="plClose" aria-label="Band karo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="plTitle"><span class="liveDot"></span><span id="plTitleTx">YouTube</span></div>
+    <button id="plFs" aria-label="Poori screen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div id="plStage"><div id="plFrame"><div id="plHolder"></div><div id="plLoad"><i></i><i></i><i></i></div></div></div>
+  <div id="plInfo"><b id="plName">—</b><small id="plCh"></small></div>
+  <div id="plCtl">
+    <button id="plPrev" aria-label="Pichhla"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="plPlay" aria-label="Chalao ya roko"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button id="plNext" aria-label="Agla"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+  <div id="plListHead">AUR VIDEO</div>
+  <div id="plList"></div>
+</div>
+
 <footer>
   <button id="eye" aria-label="Camera se dikhao"><svg class="eyeSvg" viewBox="0 0 48 48"><defs><radialGradient id="irG" cx="40%" cy="38%" r="70%"><stop offset="0" style="stop-color:#fff;stop-opacity:.95"/><stop offset=".3" style="stop-color:var(--gold2)"/><stop offset="1" style="stop-color:var(--gold)"/></radialGradient></defs><g class="eyeG"><path class="eyeOut" d="M3 24C9.5 12.5 17 8 24 8s14.500 4.500 21 16c-6.500 11.500-14 16-21 16S9.500 35.500 3 24z"/><g class="iris"><circle cx="24" cy="24" r="10" fill="url(#irG)"/><circle cx="24" cy="24" r="4.400" fill="#04080b"/><circle cx="20.500" cy="20.200" r="2" fill="#fff" opacity=".92"/></g></g></svg></button>
   <input id="txt" placeholder="Likho, link daalo ya gole par tap karo..." autocomplete="off">
@@ -404,6 +463,8 @@
   <label>Groq camera (vision) model</label><input id="groqVision">
   <label>OpenRouter API key</label><input id="orKey" type="password">
   <label>OpenRouter model</label><input id="orModel">
+  <label>YouTube API key (video search ke liye, free)</label><input id="ytKey" type="password" placeholder="AIza...">
+  <p class="note">Bina key ke bhi chalta hai (free search server se), par wo kabhi-kabhi band hota hai. Pakka chalane ke liye Google Cloud Console mein "YouTube Data API v3" on karke API key bana lo, aur yahan daal do.</p>
 </div></details>
 <details class="card" style="--i:2"><summary><span class="ci">🗣️</span><span class="ct"><b>Awaaz aur Mic</b><small>Bolna, sunna aur ElevenLabs</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
   <label>Jawab bolke sunao?</label>
@@ -427,7 +488,11 @@
   <p class="note">App khulte hi browser/app location ki permission maangega. Jarvis phir bata sakta hai "main kahan hoon", paas ki jagah, raasta aur doori.</p>
 </div></details>
 <details class="card" style="--i:4"><summary><span class="ci">📱</span><span class="ct"><b>Phone ke kaam</b><small>Call, SMS, WhatsApp, Maps, Torch</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
-  <p class="note">Bolo: "Rahul ko call karo 98xxxxxx", "WhatsApp bhejo", "paas mein petrol pump dikhao", "torch jalao". Jarvis ek button dikhata hai — dabate hi dialer / WhatsApp / Maps khulta hai. Torch seedha chalti hai (Android Chrome par).<br><br>WiFi, volume ya apps ko seedha control karne ke liye native app (APK) chahiye, sirf website se ye nahi hota.</p>
+  <label>Seedha chalao (button ke bina)</label>
+  <select id="autoRun"><option value="on">Haan — bolte hi call / SMS / WhatsApp shuru ho</option><option value="off">Nahi — sirf button dikhao</option></select>
+  <label>Contacts (har line: naam=number)</label>
+  <textarea id="contacts" placeholder="rahul=9876543210&#10;mummy=9123456780&#10;papa=+919812345678"></textarea>
+  <p class="note">Contacts yahan daalo to "Rahul ko call karo" bolte hi Jarvis number khud utha lega (phone ki contact list web se nahi padhi ja sakti). Call lagne par ek button bhi dikhta hai, agar kuch atke to wahi dabao.<br><br>WiFi, volume ya apps ko seedha control karne ke liye native app (APK) chahiye.</p>
 </div></details>
 <details class="card" style="--i:5"><summary><span class="ci">🏠</span><span class="ct"><b>Devices</b><small>Webhook se TV, AC wagairah</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
   <label>Devices (har line: naam=webhook link)</label>
@@ -455,7 +520,7 @@ const APP_SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
 const FB ='https://my-hotel-211f1-default-rtdb.firebaseio.com';
 const $ = id => document.getElementById(id);
-const FIELDS = ['gemKey','gemModel','groqKey','groqModel','groqVision','orKey','orModel','fbId','wk','devices','elKey','elVoice','speak','handsFree','gpsMode'];
+const FIELDS = ['gemKey','gemModel','groqKey','groqModel','groqVision','orKey','orModel','fbId','wk','devices','elKey','elVoice','speak','handsFree','gpsMode','ytKey','autoRun','contacts'];
 const DEF = {
   elVoice: 'JBFqnCBsd6RMkjVDRZzb',
   groqVision: 'meta-llama/llama-4-scout-17b-16e-instruct',
@@ -469,7 +534,8 @@ const DEF = {
   cAccent: '#d39a4a',
   speak: 'on',
   handsFree: 'off',
-  gpsMode: 'on'
+  gpsMode: 'on',
+  autoRun: 'on'
 };
 
 // ---------- localStorage (sirf is phone mein) ----------
@@ -653,13 +719,15 @@ function addImage(p) {
 }
 function addYouTube(q) {
   const d = addMsg('bot', '');
+  d.classList.add('act');
   const a = document.createElement('a');
-  a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-  a.target = '_blank'; a.rel = 'noopener';
-  a.textContent = '▶ YouTube par kholo: ' + q;
-  a.style.cssText = 'color:#f0c27a;font-weight:600';
+  a.href = '#';
+  a.innerHTML = '<span class="ai">▶</span><span class="at"></span><span class="ar">→</span>';
+  a.querySelector('.at').textContent = 'YouTube: ' + q;
+  a.onclick = e => { e.preventDefault(); playQuery(q); };
   d.appendChild(a);
   $('chat').scrollTop = $('chat').scrollHeight;
+  playQuery(q);
 }
 
 function addLink(u) {
@@ -797,10 +865,10 @@ Abhi ka mode: "${M.n}" — ${M.p}
 ${X ? 'Extra nirdesh (hamesha maano): ' + X + '\n' : ''}Agar ${U} koi nayi personal baat batata hai jo yaad rakhni chahiye, to jawab ke bilkul aakhir mein [[REMEMBER: baat]] likho.
 Agar ${U} koi device chalane ko kahe, to jawab ke aakhir mein [[DEVICE: naam]] likho.
 Agar ${U} koi tasveer, image ya photo banane ko kahe, to chhota jawab do aur aakhir mein [[IMAGE: english mein detailed description]] likho.
-Agar ${U} YouTube par kuch dhoondhne ya chalane ko kahe, to chhota jawab do aur aakhir mein [[YOUTUBE: search query]] likho. Tum YouTube ke andar pause ya next nahi kar sakte, ye bata dena agar wo maange.
+Agar ${U} YouTube par kuch dhoondhne ya chalane ko kahe, to chhota jawab do aur aakhir mein [[YOUTUBE: search query]] likho. Video app ke andar apne aap chalne lagta hai. Chalte video ko control karne ke liye (jaise roko, chalao, agla, pichhla, band karo) aakhir mein [[PLAYER: pause]], [[PLAYER: play]], [[PLAYER: next]], [[PLAYER: prev]] ya [[PLAYER: close]] likho.
 Agar ${U} ke message mein [WEBSITE: link] ... [/WEBSITE] ke andar kisi website ka content diya ho, to wo page tumne abhi khud khol kar padha hai. Usi ke aadhar par jawab do (summary, sawaal ka jawab, daam, khabar, jo bhi maanga). Ye mat kaho ki tum website nahi khol sakte. Agar likha ho ki page load nahi hua, to saaf bata do aur koi aur link maango.
 Agar ${U} koi website kholne ko kahe, to chhota jawab do aur aakhir mein [[OPEN: poora https link]] likho.
-Phone ke kaam: jab ${U} kisi ko call, SMS ya WhatsApp karne ko kahe, ya map/raasta/paas ki jagah maange, ya torch jalane-bujhane ko kahe, to chhota jawab do aur aakhir mein tag likho: [[CALL: number]], [[SMS: number | message]], [[WHATSAPP: number country code ke saath | message]], [[MAPS: jagah ya search]], [[NAVIGATE: manzil]], [[TORCH: on]] ya [[TORCH: off]]. ${U} ko tag ke badle ek button milta hai jise dabate hi kaam hota hai. Phone number tabhi likho jab ${U} ne khud diya ho, kabhi andaaza mat lagao. Tum WiFi, volume ya apps seedha control nahi kar sakte, ye saaf bata dena agar wo maange.
+Phone ke kaam: jab ${U} kisi ko call, SMS ya WhatsApp karne ko kahe, ya map/raasta/paas ki jagah maange, ya torch jalane-bujhane ko kahe, to chhota jawab do aur aakhir mein tag likho: [[CALL: number]], [[SMS: number | message]], [[WHATSAPP: number country code ke saath | message]], [[MAPS: jagah ya search]], [[NAVIGATE: manzil]], [[TORCH: on]] ya [[TORCH: off]]. Tag likhte hi app khud kaam shuru kar deti hai, isliye jawab mein bolo ki kaam shuru kar rahe ho (jaise "Rahul ko call laga raha hoon"). Phone number tabhi likho jab ${U} ne khud diya ho ya neeche contacts mein ho, kabhi andaaza mat lagao. Contacts (naam=number): ${contactsTxt()}. Tum WiFi, volume ya apps seedha control nahi kar sakte, ye saaf bata dena agar wo maange.
 Agar ${U} apna code, yaaddasht ya sab kuch backup karne, save karne ya pendrive mein daalne ko kahe, to jawab ke aakhir mein [[BACKUP]] likho.
 Sirf ye device naam use karo: ${devs.length ? devs.join(', ') : `(abhi koi device set nahi hai — ${U} ko bata do)`}.
 ${U} ke baare mein jo yaad hai:
@@ -915,7 +983,7 @@ async function handleReply(reply) {
   const remember = [...reply.matchAll(/\[\[REMEMBER:\s*(.+?)\]\]/g)].map(m => m[1].trim());
   const devs = [...reply.matchAll(/\[\[DEVICE:\s*(.+?)\]\]/g)].map(m => m[1].trim());
   const wantsBackup = /\[\[BACKUP\]\]/.test(reply);
-  const clean = reply.replace(/\[\[(REMEMBER|DEVICE|IMAGE|YOUTUBE|OPEN|CALL|SMS|WHATSAPP|MAPS|NAVIGATE|TORCH):.*?\]\]/g, '').replace(/\[\[BACKUP\]\]/g, '').trim();
+  const clean = reply.replace(/\[\[(REMEMBER|DEVICE|IMAGE|YOUTUBE|OPEN|CALL|SMS|WHATSAPP|MAPS|NAVIGATE|TORCH|PLAYER):.*?\]\]/g, '').replace(/\[\[BACKUP\]\]/g, '').trim();
   if (wantsBackup) backupAsked = true;
 
   if (clean) { typeOut(clean); speak(clean); }
@@ -923,12 +991,13 @@ async function handleReply(reply) {
   for (const m of reply.matchAll(/\[\[YOUTUBE:\s*(.+?)\]\]/g)) addYouTube(m[1].trim());
   for (const m of reply.matchAll(/\[\[OPEN:\s*(.+?)\]\]/g)) addLink(m[1].trim());
   const enc = encodeURIComponent;
-  for (const m of reply.matchAll(/\[\[CALL:\s*(.+?)\]\]/g)) { const n = m[1].replace(/[^\d+]/g, ''); if (n) addAction('📞', 'Call karo: ' + n, 'tel:' + n); }
-  for (const m of reply.matchAll(/\[\[SMS:\s*(.+?)\]\]/g)) { const [a, ...b] = m[1].split('|'), n = a.replace(/[^\d+]/g, ''), t = b.join('|').trim(); if (n) addAction('💬', 'SMS bhejo: ' + n, 'sms:' + n + (t ? '?body=' + enc(t) : '')); }
-  for (const m of reply.matchAll(/\[\[WHATSAPP:\s*(.+?)\]\]/g)) { const [a, ...b] = m[1].split('|'), n = a.replace(/\D/g, ''), t = b.join('|').trim(); if (n) addAction('🟢', 'WhatsApp: +' + n, 'https://wa.me/' + n + (t ? '?text=' + enc(t) : '')); }
+  for (const m of reply.matchAll(/\[\[CALL:\s*(.+?)\]\]/g)) { const n = m[1].replace(/[^\d+]/g, ''); if (n) { addAction('📞', 'Call lag raha hai: ' + n + ' (na lage to dabao)', 'tel:' + n); phoneDo('call', { num: n }, 'tel:' + n); } }
+  for (const m of reply.matchAll(/\[\[SMS:\s*(.+?)\]\]/g)) { const [a, ...b] = m[1].split('|'), n = a.replace(/[^\d+]/g, ''), t = b.join('|').trim(); if (n) { const h = 'sms:' + n + (t ? '?body=' + enc(t) : ''); addAction('💬', 'SMS: ' + n + ' (na khule to dabao)', h); phoneDo('sms', { num: n, text: t }, h); } }
+  for (const m of reply.matchAll(/\[\[WHATSAPP:\s*(.+?)\]\]/g)) { const [a, ...b] = m[1].split('|'), n = a.replace(/\D/g, ''), t = b.join('|').trim(); if (n) { const h = 'https://wa.me/' + n + (t ? '?text=' + enc(t) : ''); addAction('🟢', 'WhatsApp: +' + n + ' (na khule to dabao)', h); phoneDo('whatsapp', { num: n, text: t }, h); } }
   for (const m of reply.matchAll(/\[\[MAPS:\s*(.+?)\]\]/g)) addAction('🗺️', 'Map par dekho: ' + m[1].trim(), 'https://www.google.com/maps/search/?api=1&query=' + enc(m[1].trim()));
   for (const m of reply.matchAll(/\[\[NAVIGATE:\s*(.+?)\]\]/g)) addAction('🧭', 'Raasta shuru karo: ' + m[1].trim(), 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + enc(m[1].trim()) + (LOC ? '&origin=' + LOC.lat + ',' + LOC.lon : ''));
   for (const m of reply.matchAll(/\[\[TORCH:\s*(.+?)\]\]/g)) torch(/^on/i.test(m[1].trim()));
+  for (const m of reply.matchAll(/\[\[PLAYER:\s*(.+?)\]\]/g)) plControl(m[1].trim().toLowerCase());
 
   const newFacts = remember.filter(f => !facts.includes(f));
   if (newFacts.length) {
@@ -983,7 +1052,9 @@ async function send(text) {
   $('txt').value = '';
   addMsg('user', text);
   if (voiceMode) setOrb('think');
-  const urls = findUrls(text);
+  const ym = text.match(YT_RE);
+  if (ym) openPlayer([{ id: ym[1], title: 'YouTube video', ch: '' }], 0);
+  const urls = findUrls(text).filter(u => !YT_RE.test(u));
   let full = text, short = text;
   if (urls.length) {
     const U = get('cUser') || 'Deva', big = [], small = [];
@@ -1623,6 +1694,29 @@ function applyGps() {
 $('locBtn').onclick = e => { e.stopPropagation(); if (gpsMode() === 'off') { put('gpsMode', 'on'); } askLoc(true); locUI(); };
 $('locNow').onclick = () => { if (gpsMode() === 'off') { put('gpsMode', 'on'); $('gpsMode').value = 'on'; } askLoc(true); };
 
+// ---------- Phone ke kaam: seedha chalana ----------
+function contactsTxt() {
+  const l = get('contacts').split('\n').map(x => x.trim()).filter(x => x.includes('='));
+  return l.length ? l.join(', ') : '(koi nahi)';
+}
+// Pehle APK ka apna bridge (seedha call), warna link kholo
+function phoneDo(kind, a, href) {
+  if (get('autoRun') === 'off') return;
+  try {
+    const B = window.Android || window.JarvisBridge || window.AndroidBridge;
+    if (B) {
+      if (kind === 'call' && B.call) { B.call(a.num); return; }
+      if (kind === 'sms' && B.sms) { B.sms(a.num, a.text || ''); return; }
+      if (kind === 'whatsapp' && B.whatsapp) { B.whatsapp(a.num, a.text || ''); return; }
+    }
+  } catch (e) {}
+  try {
+    const l = document.createElement('a');
+    l.href = href; l.rel = 'noopener';
+    if (/^https?:/i.test(href)) l.target = '_blank';
+    document.body.appendChild(l); l.click(); l.remove();
+  } catch (e) {}
+}
 // ---------- Phone ke kaam: action card + torch ----------
 function addAction(icon, label, href) {
   const d = addMsg('bot', '');
@@ -1659,6 +1753,132 @@ $('camTorch').onclick = async () => {
   } catch (e) { camTorchOn = false; $('camTorch').classList.remove('on'); $('camAns').textContent = 'Torch nahi chala'; }
 };
 new MutationObserver(() => { const el = $('camAns'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }).observe($('camAns'), { childList: true, characterData: true, subtree: true });
+
+// ---------- Video player (app ke andar) ----------
+const YT_RE = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^\s&]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/i;
+let PL = { items: [], i: 0, state: -1 };
+const decodeHtml = t => { const x = document.createElement('textarea'); x.innerHTML = t; return x.value; };
+const ytThumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+async function ytSearch(q) {
+  const key = get('ytKey'), enc = encodeURIComponent(q);
+  if (key) {
+    const r = await fetchT('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q=' + enc + '&key=' + encodeURIComponent(key), 12000);
+    if (!r.ok) throw 'YouTube key error ' + r.status;
+    const d = await r.json();
+    return (d.items || []).filter(v => v.id && v.id.videoId).map(v => ({ id: v.id.videoId, title: decodeHtml(v.snippet.title), ch: decodeHtml(v.snippet.channelTitle) }));
+  }
+  // Bina key: free Piped / Invidious servers (kabhi-kabhi band rehte hain)
+  const tries = [
+    ...['https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de', 'https://api.piped.private.coffee'].map(b => async () => {
+      const r = await fetchT(b + '/search?filter=videos&q=' + enc, 7000); if (!r.ok) throw 0;
+      const d = await r.json(), l = (d.items || []).map(v => ({ id: ((v.url || '').match(/v=([\w-]{11})/) || [])[1], title: v.title, ch: v.uploaderName || '' })).filter(v => v.id);
+      if (!l.length) throw 0; return l;
+    }),
+    ...['https://yewtu.be', 'https://inv.nadeko.net'].map(b => async () => {
+      const r = await fetchT(b + '/api/v1/search?type=video&q=' + enc, 7000); if (!r.ok) throw 0;
+      const d = await r.json(), l = d.filter(v => v.videoId).map(v => ({ id: v.videoId, title: v.title, ch: v.author || '' }));
+      if (!l.length) throw 0; return l;
+    })
+  ];
+  return await Promise.any(tries.map(f => f())).then(l => l.slice(0, 10));
+}
+function plList() {
+  const L = $('plList');
+  L.innerHTML = '';
+  PL.items.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.className = 'plItem' + (i === PL.i ? ' on' : ''); b.style.setProperty('--i', i); b.type = 'button';
+    const im = document.createElement('img'); im.src = ytThumb(v.id); im.alt = ''; im.loading = 'lazy';
+    const sp = document.createElement('span'), t = document.createElement('b'), c = document.createElement('small');
+    t.textContent = v.title; c.textContent = v.ch; sp.append(t, c); b.append(im, sp);
+    b.onclick = () => plLoad(i);
+    L.appendChild(b);
+  });
+}
+function plLoad(i) {
+  if (!PL.items[i]) return;
+  PL.i = i; PL.state = -1;
+  const v = PL.items[i];
+  $('plHolder').innerHTML = '';
+  const f = document.createElement('iframe');
+  f.id = 'plIframe';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
+  f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.onload = () => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {} };
+  $('plHolder').appendChild(f);
+  $('plName').textContent = v.title; $('plCh').textContent = v.ch;
+  $('plTitleTx').textContent = (v.ch || 'YouTube').toUpperCase();
+  $('plBg').style.backgroundImage = 'url(' + ytThumb(v.id) + ')';
+  plPlayIcon(true);
+  document.querySelectorAll('.plItem').forEach((el, k) => el.classList.toggle('on', k === i));
+  const on = document.querySelector('.plItem.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function plPlayIcon(playing) {
+  $('plPlay').innerHTML = playing ? '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+}
+function plCmd(fn) { try { $('plIframe').contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); } catch (e) {} }
+function openPlayer(items, start) {
+  stopSpeaking();
+  PL.items = items; plList();
+  const first = !$('player').hidden === false;
+  $('player').hidden = false; $('player').classList.remove('fs');
+  if (first) { try { history.pushState({ pl: 1 }, ''); } catch (e) {} }
+  plLoad(start || 0);
+}
+function closePlayer() {
+  $('plHolder').innerHTML = ''; PL.items = [];
+  $('player').hidden = true; $('player').classList.remove('fs');
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+}
+async function playQuery(q) {
+  stopSpeaking();
+  const wasHidden = $('player').hidden;
+  $('player').hidden = false; $('player').classList.remove('fs');
+  if (wasHidden) { try { history.pushState({ pl: 1 }, ''); } catch (e) {} }
+  $('plHolder').innerHTML = ''; $('plList').innerHTML = '';
+  $('plName').textContent = q; $('plCh').textContent = 'Dhoondh raha hoon…'; $('plTitleTx').textContent = 'YOUTUBE';
+  try {
+    const items = await ytSearch(q);
+    if (!items.length) throw 'koi video nahi mila';
+    PL.items = items; plList(); plLoad(0);
+  } catch (e) {
+    $('plCh').textContent = '';
+    $('plList').innerHTML = '<div class="plMsg">Video search nahi ho paya' + (get('ytKey') ? '' : ' (free search server abhi band hai)') + '.<br>Settings mein YouTube API key daalo, ya YouTube par seedha kholo.<br><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '">YouTube par kholo</a></div>';
+  }
+}
+function plControl(c) {
+  if (c === 'close' || c === 'band') { if (!$('player').hidden) $('plClose').click(); return; }
+  if ($('player').hidden) return;
+  if (c === 'pause') { plCmd('pauseVideo'); plPlayIcon(false); }
+  else if (c === 'play') { plCmd('playVideo'); plPlayIcon(true); }
+  else if (c === 'next') plLoad(Math.min(PL.items.length - 1, PL.i + 1));
+  else if (c === 'prev') plLoad(Math.max(0, PL.i - 1));
+}
+$('plClose').onclick = () => { if (history.state && history.state.pl) history.back(); else closePlayer(); };
+addEventListener('popstate', () => { if (!$('player').hidden) closePlayer(); });
+$('plPlay').onclick = () => { const pl = PL.state === 1 || PL.state === -1 || PL.state === 3; plCmd(pl ? 'pauseVideo' : 'playVideo'); PL.state = pl ? 2 : 1; plPlayIcon(!pl); };
+$('plNext').onclick = () => plControl('next');
+$('plPrev').onclick = () => plControl('prev');
+$('plFs').onclick = () => {
+  const f = $('plFrame');
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (f.requestFullscreen) f.requestFullscreen();
+    else $('player').classList.toggle('fs');
+  } catch (e) { $('player').classList.toggle('fs'); }
+};
+addEventListener('message', e => {
+  if (!/youtube/.test(e.origin || '')) return;
+  try {
+    const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+    const st = d.event === 'onStateChange' ? d.info : (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number' ? d.info.playerState : null);
+    if (st === null || st === undefined) return;
+    PL.state = st; plPlayIcon(st === 1 || st === 3);
+    if (st === 0 && PL.i < PL.items.length - 1) plLoad(PL.i + 1); // video khatam: agla chalao
+  } catch (err) {}
+});
 
 // ---------- Shuru ----------
 (async () => {
