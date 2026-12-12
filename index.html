@@ -74,7 +74,7 @@
   @keyframes load { to { width:100%; } }
 
   /* ---------- Listening orb ---------- */
-  #orbWrap { margin:8px 16px 0; padding:4px 0 10px; display:flex; flex-direction:column; align-items:center; cursor:pointer; flex-shrink:0; }
+  #orbWrap { touch-action:none; -webkit-user-select:none; user-select:none; margin:8px 16px 0; padding:4px 0 10px; display:flex; flex-direction:column; align-items:center; cursor:pointer; flex-shrink:0; }
   #orb { width:min(230px,58vw); height:min(230px,58vw); }
   #orbTxt { margin-top:2px; font-size:15px; font-weight:500; letter-spacing:1.5px; color:#ffcf8a; text-shadow:0 0 12px rgba(255,140,0,.6); }
   #orbHint { margin-top:4px; font-size:11px; color:#8a7560; letter-spacing:3px; }
@@ -243,6 +243,20 @@
   :is(#settings,#custom) .row button.gray { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); }
   .saveBar { position:sticky; bottom:0; margin:16px -20px 0; padding:12px 20px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(to top,#000 65%,rgba(0,0,0,0)); z-index:3; }
   .saveBar .row { margin-top:0; }
+  #setBtn { display:none !important; }
+  .tCaret { color:var(--gold2); font-size:15px; line-height:1; margin-top:-2px; filter:drop-shadow(0 0 6px rgba(var(--acc-rgb),.7)); transition:transform .25s; }
+  #appTitle.open .tCaret { transform:rotate(180deg); }
+  #appTitle { cursor:pointer; -webkit-user-select:none; user-select:none; }
+  #appTitle:active { opacity:.75; }
+  #titleMenu { position:fixed; z-index:45; min-width:210px; padding:6px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:0 10px 34px rgba(0,0,0,.65), 0 0 22px rgba(var(--acc-rgb),.12); transform-origin:top left; animation:tmIn .22s var(--ease,ease) both; }
+  #titleMenu[hidden] { display:none; }
+  #titleMenu button { display:flex; align-items:center; gap:12px; width:100%; padding:13px 14px; border:0; border-radius:13px; background:transparent; color:var(--ink); font:inherit; font-size:15px; text-align:left; }
+  #titleMenu button:active { background:rgba(var(--acc-rgb),.16); }
+  #titleMenu small { display:block; font-size:11.5px; color:var(--mut); margin-top:1px; }
+  @keyframes tmIn { from { opacity:0; transform:translateY(-6px) scale(.94); } }
+  .autoNote { margin:8px 0 0; text-align:center; font-size:11.5px; color:var(--mut); }
+  #custom { transition:opacity .22s, background .22s; }
+  #custom.peek { opacity:.14; background:transparent; }
 
   /* Aankh button */
   footer #eye { position:relative; display:grid; place-items:center; padding:0; border:none; background:radial-gradient(circle at 30% 28%,rgba(var(--acc-rgb),.28),rgba(0,0,0,.75) 70%); box-shadow:0 0 22px rgba(var(--acc-rgb),.25), inset 0 0 14px rgba(var(--acc-rgb),.12); }
@@ -343,6 +357,42 @@
   #player.fs #plTop, #player.fs #plInfo, #player.fs #plCtl, #player.fs #plListHead, #player.fs #plList { display:none; }
 
   #memList { font-size:13px; color:var(--ink); background:var(--card); border:1px solid var(--line); padding:10px; border-radius:12px; max-height:150px; overflow-y:auto; white-space:pre-wrap; }
+#cctv{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;color:#fff}
+#cctv[hidden]{display:none}
+#cctvBar{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+#cctvBar button,#cctvBar select{padding:10px 12px;border-radius:10px;border:1px solid var(--gold);background:#111;color:#fff}
+#cctvBar select{flex:1;min-width:120px}
+#cctvStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+#cctvStage img,#cctvStage video{width:100%;height:100%;object-fit:contain}
+#cctvStage iframe{width:100%;height:100%;border:0;background:#fff}
+#cctvNote{padding:10px;font-size:13px;opacity:.85;white-space:pre-line}
+#orbHint{display:none}
+#quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+#quick>button,#eyeRow{margin:0;width:100%;min-height:52px;box-sizing:border-box;padding:8px 10px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.3);background:rgba(var(--acc-rgb),.08);color:#f3e7d3;font:inherit;font-size:13px}
+#quick>button.on{background:rgba(var(--acc-rgb),.3)}
+#eyeRow #eye{background:none;border:0;box-shadow:none;margin:0;flex-shrink:0;width:40px;height:40px;padding:4px}
+#eyeRow{display:flex;align-items:center;gap:8px}
+#orb{width:min(calc(460px * var(--orbS,1)),99vw,calc(55vh * var(--orbS,1)));height:min(calc(460px * var(--orbS,1)),99vw,calc(55vh * var(--orbS,1)))}
+#orbWrap{margin-left:0;margin-right:0}
+.msg.sys.bye{opacity:0!important;transform:translateY(-8px);transition:opacity .45s,transform .45s}
+/* Settings aur Customize: gol-gol aur halka animation */
+#settings .card,#custom .card{border-radius:30px;overflow:hidden;animation:setUp .55s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,1)*70ms)}
+#settings .ci,#custom .ci,#settings .pIcon,#custom .pIcon{border-radius:50%;animation:setFloat 3.2s ease-in-out infinite}
+#settings input:not([type=range]):not([type=color]),#settings select,#custom input:not([type=range]):not([type=color]),#custom select{border-radius:999px;padding-left:18px;padding-right:18px}
+#settings textarea,#custom textarea{border-radius:22px;padding:14px 18px}
+#settings button,#custom button,#quick>button,#eyeRow,#cctvBar button,#cctvBar select{border-radius:999px!important;transition:transform .18s,background .25s}
+#settings button:active,#custom button:active,#eyeRow:active{transform:scale(.95)}
+#settings details[open]>.cBody,#custom details[open]>.cBody{animation:setOpen .35s ease both}
+@keyframes setUp{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes setOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes setFloat{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#settings *,#custom *{animation:none!important}}
+#orbSw{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+#custom #orbSw button{width:40px;height:40px;min-width:0;flex:none;margin:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.25);color:#fff;background:#222}
+#custom #orbSw button.sel{border-color:#fff;transform:scale(1.15)}
+.chipI{display:block;margin:auto}
+#setBtn{display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+#settings .pIcon .chipI{width:34px;height:34px;color:#1a1208}
 </style>
 </head>
 <body>
@@ -365,15 +415,15 @@
 </div>
 
 <header>
-  <h1 id="appTitle"><span class="tName">Mera Assistant</span></h1>
-  <div style="display:flex;gap:8px;align-items:center"><select id="modeQuick" aria-label="Mode"></select><button id="custBtn" aria-label="Customize">🎛️</button><button id="setBtn" aria-label="Settings">⚙️</button></div>
+  <h1 id="appTitle" role="button" tabindex="0" aria-haspopup="true" aria-label="Settings menu kholo"><span class="tName">Mera Assistant</span><span class="tCaret" aria-hidden="true">▾</span></h1>
+  <div style="display:flex;gap:8px;align-items:center"><button id="setBtn" aria-label="Settings"><svg class="chipI" viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="1.5"/><path d="M22 17h9v14H17v-9z"/><path stroke-width="2.4" d="M16.5 3v5M16.5 40v5M3 16.5h5M40 16.5h5M21.5 3v5M21.5 40v5M3 21.5h5M40 21.5h5M26.5 3v5M26.5 40v5M3 26.5h5M40 26.5h5M31.5 3v5M31.5 40v5M3 31.5h5M40 31.5h5"/></svg></button></div>
 </header>
 
 <div id="orbWrap" role="button" aria-label="Bolne ke liye tap karo">
   <canvas id="orb"></canvas>
   <div id="orbTxt">Tap karke bolo</div>
   <div id="orbHint">JARVIS • ONLINE</div>
-  <div id="orbBtns"><button id="hfBtn" type="button">🔁 Lagatar sunna: OFF</button><button id="locBtn" type="button">📍 Location</button></div>
+  
 </div>
 
 <main id="chat"></main>
@@ -398,6 +448,12 @@
   </div>
 </div>
 
+<div id="cctv" hidden>
+  <div id="cctvBar"><select id="cctvSel" aria-label="Camera chuno"></select><button id="cctvFull" type="button">⛶ Poora</button><button id="cctvTab" type="button">↗ Alag kholo</button><button id="cctvClose" type="button">✕ Band</button></div>
+  <div id="cctvStage"></div>
+  <div id="cctvNote"></div>
+</div>
+
 <div id="player" hidden>
   <div id="plBg"></div>
   <div id="plTop">
@@ -417,10 +473,15 @@
 </div>
 
 <footer>
-  <button id="eye" aria-label="Camera se dikhao"><svg class="eyeSvg" viewBox="0 0 48 48"><defs><radialGradient id="irG" cx="40%" cy="38%" r="70%"><stop offset="0" style="stop-color:#fff;stop-opacity:.95"/><stop offset=".3" style="stop-color:var(--gold2)"/><stop offset="1" style="stop-color:var(--gold)"/></radialGradient></defs><g class="eyeG"><path class="eyeOut" d="M3 24C9.5 12.5 17 8 24 8s14.500 4.500 21 16c-6.500 11.500-14 16-21 16S9.500 35.500 3 24z"/><g class="iris"><circle cx="24" cy="24" r="10" fill="url(#irG)"/><circle cx="24" cy="24" r="4.400" fill="#04080b"/><circle cx="20.500" cy="20.200" r="2" fill="#fff" opacity=".92"/></g></g></svg></button>
+  
   <input id="txt" placeholder="Likho, link daalo ya gole par tap karo..." autocomplete="off">
   <button id="send" aria-label="Bhejo">➤</button>
 </footer>
+
+<div id="titleMenu" hidden role="menu">
+  <button id="tmSet" type="button" role="menuitem"><span style="font-size:20px">⚙️</span><span>Settings<small>API key, awaaz, GPS, yaaddasht</small></span></button>
+  <button id="tmCust" type="button" role="menuitem"><span style="font-size:20px">🎨</span><span>Customize<small>Naam, rang, gola, modes</small></span></button>
+</div>
 
 <div id="custom" hidden>
   <button class="backBtn" id="backCust" type="button">← Wapas</button>
@@ -429,10 +490,14 @@
   <label>Assistant ka naam</label><input type="text" id="cBot">
   <label>Tumhara naam</label><input type="text" id="cUser">
   <label>Rang (accent)</label><input type="color" id="cAccent">
+  <label>Gole ka rang (alag se)</label><input type="color" id="cOrb">
+  <div id="orbSw"></div>
   <label>Hamesha ke liye extra nirdesh</label>
   <textarea id="cExtra" placeholder="Jaise: mujhe hamesha 2 line mein jawab do. Mujhe bhaiya bulao."></textarea>
 </div></details>
 <details class="card" style="--i:2"><summary><span class="ci">🔊</span><span class="ct"><b>Awaaz</b><small>Volume, pitch aur speed</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
+  <label>Awaaz ka andaaz</label>
+  <select id="vStyle"><option value="">Jarvis — gehri, purush awaaz</option><option value="friday">Friday — mahila, saaf aur tez AI jaisi</option></select>
   <label>Volume <b id="vVol"></b></label><input type="range" id="cVol" min="0" max="100">
   <label>Gehraai / patli awaaz (pitch) <b id="vPitch"></b></label><input type="range" id="cPitch" min="50" max="150">
   <label>Bolne ki speed <b id="vRate"></b></label><input type="range" id="cRate" min="60" max="150">
@@ -448,14 +513,38 @@
   <label>Is mode ki speed <b id="vmRt"></b></label><input type="range" id="cmRt" min="60" max="140">
   <div class="row"><button id="addMode" class="gray">+ Naya mode</button><button id="delMode" class="red">🗑 Hatao</button></div>
 </div></details>
+<details class="card" style="--i:4"><summary><span class="ci">🌐</span><span class="ct"><b>Gola (Globe)</b><small>Ghumana, wapas aana, speed aur size</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
+  <label>Ungali se ghumane ki speed <b id="vgSens"></b></label><input type="range" id="gSens" min="30" max="250">
+  <label>Ungali hatane par gola</label>
+  <select id="gMode"><option value="back">Apni jagah wapas aaye (spring)</option><option value="spin">Jhatke se ghoome, phir wapas aaye</option><option value="stay">Jahan chhoda wahin ruk jaye</option></select>
+  <label>Wapas aane ki speed <b id="vgSpring"></b></label><input type="range" id="gSpring" min="40" max="220">
+  <label>Ghumne ki disha</label>
+  <select id="gAxis"><option value="both">Har taraf (360°)</option><option value="x">Sirf left-right</option></select>
+  <label>Apne aap ghumne ki speed <b id="vgAuto"></b></label><input type="range" id="gAuto" min="0" max="300">
+  <label>Jaali ki roshni <b id="vgGrid"></b></label><input type="range" id="gGrid" min="30" max="200">
+  <label>Gole ka size <b id="vgSize"></b></label><input type="range" id="gSize" min="60" max="120">
+  <label>Ghumate / chhodte waqt halka vibration</label>
+  <select id="gVib"><option value="off">Band</option><option value="on">Chalu</option></select>
+</div></details>
 <div class="row"><button id="resetCust" class="red">Sab default karo</button></div>
-  <div class="saveBar"><div class="row"><button id="saveCust">Save</button><button id="closeCust" class="gray">Band karo</button></div></div>
+  <div class="saveBar"><div class="row"><button id="closeCust">✓ Ho gaya</button></div><p class="autoNote">Har badlav apne aap save hota hai</p></div>
 </div>
 
 <div id="settings" hidden>
   <button class="backBtn" id="backSet" type="button">← Wapas</button>
-<div class="pHead"><div class="pIcon">⚙️</div><div><h2>Settings</h2><p>Keys, awaaz, location aur yaaddasht</p></div></div>
-<details class="card" style="--i:1" open><summary><span class="ci">🧠</span><span class="ct"><b>AI Dimaag</b><small>Gemini, Groq aur OpenRouter</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
+<div class="pHead"><div class="pIcon"><svg class="chipI" viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="1.5"/><path d="M22 17h9v14H17v-9z"/><path stroke-width="2.4" d="M16.5 3v5M16.5 40v5M3 16.5h5M40 16.5h5M21.5 3v5M21.5 40v5M3 21.5h5M40 21.5h5M26.5 3v5M26.5 40v5M3 26.5h5M40 26.5h5M31.5 3v5M31.5 40v5M3 31.5h5M40 31.5h5"/></svg></div><div><h2>Settings</h2><p>Keys, awaaz, location aur yaaddasht</p></div></div>
+<details class="card" style="--i:1" open><summary><span class="ci">🎛️</span><span class="ct"><b>Controls</b><small>CCTV, camera, mic, location, mode</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
+  <div id="quick">
+    <button id="cctvBtn" type="button">📹 CCTV dekho</button>
+    <button id="wakeBtn" type="button">👂 hey e8: OFF</button>
+    <button id="hfBtn" type="button">🔁 Lagatar sunna: OFF</button>
+    <button id="locBtn" type="button">📍 Location</button>
+    <button id="custBtn" type="button">🎨 Customize</button>
+    <div id="eyeRow"><button id="eye" aria-label="Camera se dikhao" type="button"><svg class="eyeSvg" viewBox="0 0 48 48"><defs><radialGradient id="irG" cx="40%" cy="38%" r="70%"><stop offset="0" style="stop-color:#fff;stop-opacity:.95"/><stop offset=".3" style="stop-color:var(--gold2)"/><stop offset="1" style="stop-color:var(--gold)"/></radialGradient></defs><g class="eyeG"><path class="eyeOut" d="M3 24C9.5 12.5 17 8 24 8s14.500 4.500 21 16c-6.500 11.500-14 16-21 16S9.500 35.500 3 24z"/><g class="iris"><circle cx="24" cy="24" r="10" fill="url(#irG)"/><circle cx="24" cy="24" r="4.400" fill="#04080b"/><circle cx="20.500" cy="20.200" r="2" fill="#fff" opacity=".92"/></g></g></svg></button><span>Camera se dikhao</span></div>
+  </div>
+  <label>Mode</label><select id="modeQuick" aria-label="Mode"></select>
+</div></details>
+<details class="card" style="--i:1"><summary><span class="ci">🧠</span><span class="ct"><b>AI Dimaag</b><small>Gemini, Groq aur OpenRouter</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
   <label>Gemini API key</label><input id="gemKey" type="password">
   <label>Gemini model</label><input id="gemModel">
   <label>Groq API key</label><input id="groqKey" type="password">
@@ -478,6 +567,9 @@
     <option value="onwK4e9ZLuTAKqWW03F9">Daniel — deep British</option>
     <option value="pNInz6obpgDQGcFmaJgB">Adam — deep</option>
     <option value="nPczCjzI2devNBz1zQrb">Brian — warm &amp; deep</option>
+    <option value="pFZP5JQG7iQjIQuC4Bku">Lily — mahila, British (Friday jaisi)</option>
+    <option value="XB0fDUnXU5powFXDhCwa">Charlotte — mahila, soft</option>
+    <option value="cgSgspJ2msm6clMCkdW9">Jessica — mahila, expressive</option>
   </select>
 </div></details>
 <details class="card" style="--i:3"><summary><span class="ci">📍</span><span class="ct"><b>Location (GPS)</b><small>Jarvis ko pata rahe tum kahan ho</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
@@ -505,6 +597,15 @@
   <label>Devices (har line: naam=webhook link)</label>
   <textarea id="devices" placeholder="tv_on=https://...&#10;tv_off=https://...&#10;ac_on=https://...&#10;ac_off=https://..."></textarea>
 </div></details>
+<details class="card" style="--i:6"><summary><span class="ci">📹</span><span class="ct"><b>CCTV, shortcuts aur offline</b><small>Camera, pate, wake word</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
+  <label>CCTV cameras (har line: naam | link)</label>
+  <textarea id="cams" placeholder="gate | http://192.168.1.10:8080/video&#10;dukan | http://192.168.1.20:1984/stream.html?src=dukan"></textarea>
+  <label>Yaad rakhe shortcuts (har line: naam | link ya pata)</label>
+  <textarea id="shortcuts" placeholder="bank | https://onlinesbi.sbi&#10;ghar | Sikandrabad, ..."></textarea>
+  <label>Wake word</label><input id="wakeWord" placeholder="hey e8">
+  <label>Offline AI server (optional, jaise Ollama)</label><input id="localUrl" placeholder="http://localhost:11434/v1/chat/completions">
+  <label>Offline AI model</label><input id="localModel" placeholder="gemma3:1b">
+</div></details>
 <details class="card" style="--i:6"><summary><span class="ci">☁️</span><span class="ct"><b>Yaaddasht</b><small>Firebase, backup aur yaadein</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cBody">
   <label>Firebase id (assistant/&lt;id&gt;)</label><input id="fbId">
   <label>Secret key (wk) — yaad save karne ke liye</label><input id="wk" type="password">
@@ -513,7 +614,7 @@
   <div class="row"><button id="backupBtn" class="gray">📦 Backup download karo</button></div>
   <div class="row"><button id="clearMem" class="red">Yaaddasht saaf karo</button></div>
 </div></details>
-<div class="saveBar"><div class="row"><button id="saveSet">Save</button><button id="closeSet" class="gray">Band karo</button></div></div>
+<div class="saveBar"><div class="row"><button id="closeSet">✓ Ho gaya</button></div><p class="autoNote">Har badlav apne aap save hota hai</p></div>
 </div>
 
 <script>
@@ -527,7 +628,7 @@ const APP_SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
 const FB ='https://my-hotel-211f1-default-rtdb.firebaseio.com';
 const $ = id => document.getElementById(id);
-const FIELDS = ['gemKey','gemModel','groqKey','groqModel','groqVision','orKey','orModel','fbId','wk','devices','elKey','elVoice','speak','handsFree','gpsMode','ytKey','autoRun','contacts','hooks','hookAsk'];
+const FIELDS = ['gemKey','gemModel','groqKey','groqModel','groqVision','orKey','orModel','fbId','wk','devices','elKey','elVoice','speak','handsFree','gpsMode','ytKey','autoRun','contacts','hooks','hookAsk','cams','shortcuts','wakeWord','localUrl','localModel'];
 const DEF = {
   elVoice: 'JBFqnCBsd6RMkjVDRZzb',
   groqVision: 'meta-llama/llama-4-scout-17b-16e-instruct',
@@ -538,12 +639,15 @@ const DEF = {
   cVol: '100',
   cPitch: '100',
   cRate: '100',
+  vStyle: '',
   cAccent: '#d39a4a',
   speak: 'on',
   handsFree: 'off',
   gpsMode: 'on',
   autoRun: 'on',
-  hookAsk: 'ask'
+  hookAsk: 'ask',
+  wakeWord: 'hey e8',
+  gSens: '100', gMode: 'back', gSpring: '100', gAuto: '100', gGrid: '100', gSize: '100', gAxis: 'both', gVib: 'off'
 };
 
 // ---------- localStorage (sirf is phone mein) ----------
@@ -571,6 +675,36 @@ function loadModes() {
 function saveModes() { put('modes', JSON.stringify(modes)); put('modeIdx', String(modeIdx)); }
 function curMode() { return modes[modeIdx] || modes[0]; }
 function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+// ---- Friday style: mahila awaaz aur striling bhasha ----
+const isFem = () => get('vStyle') === 'friday';
+function fixFem(t) {
+  if (!isFem() || typeof t !== 'string') return t;
+  return t.replace(/\bsakta hoon\b/gi, m => m[0] === 'S' ? 'Sakti hoon' : 'sakti hoon')
+    .replace(/\braha hoon\b/gi, 'rahi hoon').replace(/\bkarta hoon\b/gi, 'karti hoon').replace(/\bchahta hoon\b/gi, 'chahti hoon')
+    .replace(/\b(\w+)unga\b/gi, '$1ungi').replace(/\bgaya hoon\b/gi, 'gayi hoon');
+}
+function bestFemale() {
+  if (!('speechSynthesis' in window)) return null;
+  const fem = /(female|woman|girl|zira|hazel|susan|heera|kalpana|swara|neerja|aria|jenny|libby|sonia|moira|fiona|tessa|karen|samantha|serena|kate|veena|lekha|google (uk english female|हिन्दी|hindi)|hi-in-x-(hia|hic|hid)|en-in-x-(ena|enc))/i;
+  let best = null, bs = 0;
+  speechSynthesis.getVoices().forEach(v => {
+    const l = v.lang.toLowerCase().replace('_', '-'), f = fem.test(v.name) || fem.test(v.voiceURI || '');
+    let sc = 0;
+    if (l.startsWith('hi')) sc = f ? 10 : 4; else if (l === 'en-in') sc = f ? 7 : 2; else if (l === 'en-gb' || l === 'en-ie') sc = f ? 5 : 1; else if (f && l.startsWith('en')) sc = 3;
+    if (sc > bs) { bs = sc; best = v; }
+  });
+  return best;
+}
+function applyVStyle(v) {
+  put('vStyle', v);
+  if (v === 'friday') {
+    put('cPitch', '110'); put('cRate', '106'); put('elVoice', 'pFZP5JQG7iQjIQuC4Bku');
+    const b = bestFemale(); put('phVoice', b ? b.name : '');
+  } else {
+    put('cPitch', '100'); put('cRate', '100'); put('elVoice', 'JBFqnCBsd6RMkjVDRZzb'); put('phVoice', '');
+  }
+  $('cPitch').value = get('cPitch'); $('cRate').value = get('cRate'); $('phVoice').value = get('phVoice'); sliderLabels();
+}
 function vPitch() { return clamp((parseFloat(get('cPitch')) || 100) / 100 * (curMode().pt || 1), 0.1, 2); }
 function vRate() { return clamp((parseFloat(get('cRate')) || 100) / 100 * (curMode().rt || 1), 0.3, 3); }
 function vVol() { const v = parseFloat(get('cVol')); return isNaN(v) ? 1 : clamp(v / 100, 0, 1); }
@@ -584,11 +718,19 @@ const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 25
 const mixW = (c, w) => c.map(v => Math.round(v + (255 - v) * w));
 const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
 const ORB = { a: [211, 154, 74], m: [220, 175, 110], l: [240, 215, 175], w: [252, 247, 240] };
+var G = { sens: 1, mode: 'back', spring: 1, auto: 1, grid: 1, size: 1, axis: 'both', vib: false };
+function readG() {
+  const n = (k, d) => { const v = parseFloat(get(k)); return isNaN(v) ? d : v / 100; };
+  G.sens = n('gSens', 1); G.spring = Math.max(0.2, n('gSpring', 1)); G.auto = n('gAuto', 1); G.grid = n('gGrid', 1); G.size = n('gSize', 1);
+  G.mode = get('gMode') || 'back'; G.axis = get('gAxis') || 'both'; G.vib = get('gVib') === 'on';
+  document.documentElement.style.setProperty('--orbS', G.size);
+}
 function applyCustom() {
+  readG();
   const c = /^#[0-9a-f]{6}$/i.test(get('cAccent')) ? get('cAccent') : '#d39a4a', c2 = lighten(c), r = document.documentElement.style;
   r.setProperty('--gold', c); r.setProperty('--gold2', c2);
-  const rgb = hexRgb(c);
-  r.setProperty('--acc-rgb', rgb.join(','));
+  r.setProperty('--acc-rgb', hexRgb(c).join(','));
+  const rgb = hexRgb(/^#[0-9a-f]{6}$/i.test(get('cOrb')) ? get('cOrb') : c); // gole ka apna rang
   ORB.a = rgb; ORB.m = mixW(rgb, .25); ORB.l = mixW(rgb, .6); ORB.w = mixW(rgb, .92); r.setProperty('--me', 'linear-gradient(135deg,' + c + ',' + c2 + ')');
   const B = get('cBot') || 'Jarvis', U = get('cUser') || 'Deva';
   $('appTitle').querySelector('.tName').textContent = B;
@@ -607,6 +749,7 @@ function sliderLabels() {
   $('vRate').textContent = ($('cRate').value / 100).toFixed(2) + 'x';
   $('vmPt').textContent = ($('cmPt').value / 100).toFixed(2) + 'x';
   $('vmRt').textContent = ($('cmRt').value / 100).toFixed(2) + 'x';
+  ['gSens', 'gSpring', 'gAuto', 'gGrid', 'gSize'].forEach(k => { $('v' + k).textContent = $(k).value + '%'; });
 }
 function loadModeFields() {
   const m = curMode();
@@ -623,21 +766,28 @@ function openCust() {
   fillVoices(); fillModeSelects();
   $('cBot').value = get('cBot') || 'Jarvis'; $('cUser').value = get('cUser') || 'Deva';
   $('cAccent').value = /^#[0-9a-f]{6}$/i.test(get('cAccent')) ? get('cAccent') : '#d39a4a';
+  $('cOrb').value = get('cOrb') || $('cAccent').value;
+  $('vStyle').value = get('vStyle');
+  orbPick = get('cOrb');
   $('cExtra').value = get('cExtra');
   $('cVol').value = get('cVol'); $('cPitch').value = get('cPitch'); $('cRate').value = get('cRate');
+  ['gSens', 'gMode', 'gSpring', 'gAuto', 'gGrid', 'gSize', 'gAxis', 'gVib'].forEach(k => { $(k).value = get(k); });
   loadModeFields();
   $('custom').hidden = false;
 }
 ['cVol', 'cPitch', 'cRate'].forEach(k => $(k).oninput = () => { put(k, $(k).value); sliderLabels(); });
 ['cmPt', 'cmRt'].forEach(k => $(k).oninput = sliderLabels);
+['gSens', 'gSpring', 'gAuto', 'gGrid', 'gSize'].forEach(k => $(k).oninput = () => { put(k, $(k).value); readG(); sliderLabels(); });
+['gMode', 'gAxis', 'gVib'].forEach(k => $(k).onchange = () => { put(k, $(k).value); readG(); });
 $('phVoice').onchange = () => put('phVoice', $('phVoice').value);
+$('vStyle').onchange = () => { applyVStyle($('vStyle').value); setTimeout(() => $('testVoice').click(), 150); };
 $('testVoice').onclick = () => {
   storeModeFields();
   try { speechSynthesis.cancel(); } catch (e) {}
   speakBrowser('Namaste, main ' + ($('cBot').value || 'Jarvis') + ' hoon. Ye meri awaaz hai.', () => {});
 };
 $('cMode').onchange = () => { storeModeFields(); modeIdx = parseInt($('cMode').value) || 0; saveModes(); fillModeSelects(); loadModeFields(); };
-$('modeQuick').onchange = () => { modeIdx = parseInt($('modeQuick').value) || 0; saveModes(); fillModeSelects(); addMsg('sys', '🎭 Mode: ' + curMode().n); };
+$('modeQuick').onchange = () => { modeIdx = parseInt($('modeQuick').value) || 0; saveModes(); fillModeSelects();  };
 $('addMode').onclick = () => {
   storeModeFields();
   modes.push({ n: 'Naya mode', p: 'Yahan likho ki assistant is mode mein kaise bole.', pt: 1, rt: 1 });
@@ -648,30 +798,62 @@ $('delMode').onclick = () => {
   if (!confirm('Ye mode hata dein?')) return;
   modes.splice(modeIdx, 1); modeIdx = 0; saveModes(); fillModeSelects(); loadModeFields();
 };
-$('saveCust').onclick = () => {
+// Customize: har badlav turant save + turant lagu (Save dabana nahi padta)
+function autoCust(renameMode) {
   storeModeFields(); saveModes();
   put('cBot', $('cBot').value.trim()); put('cUser', $('cUser').value.trim());
-  put('cAccent', $('cAccent').value); put('cExtra', $('cExtra').value.trim());
-  applyCustom(); fillModeSelects();
-  goBack();
-  addMsg('sys', '✅ Customize save ho gaya. Mode: ' + curMode().n);
-};
+  put('cAccent', $('cAccent').value); put('cOrb', orbPick); put('cExtra', $('cExtra').value.trim());
+  applyCustom();
+  if (renameMode) fillModeSelects();
+}
+['cBot', 'cUser', 'cAccent', 'cExtra', 'cmPrompt'].forEach(k => $(k).addEventListener('input', () => autoCust()));
+$('cmName').addEventListener('input', () => autoCust(true));
+['cmPt', 'cmRt'].forEach(k => $(k).addEventListener('input', () => autoCust()));
+// Gole ke controls chhute hi panel dhundhla ho jaata hai, taaki gole par asar live dikhe
+let peekT = 0;
+const peekOn = () => { clearTimeout(peekT); $('custom').classList.add('peek'); };
+const peekOff = (d) => { clearTimeout(peekT); peekT = setTimeout(() => $('custom').classList.remove('peek'), d || 0); };
+['gSens', 'gSpring', 'gAuto', 'gGrid', 'gSize'].forEach(k => {
+  $(k).addEventListener('pointerdown', peekOn);
+  $(k).addEventListener('touchstart', peekOn, { passive: true });
+});
+['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, () => { if ($('custom').classList.contains('peek')) peekOff(250); }));
 $('closeCust').onclick = goBack;
 $('resetCust').onclick = () => {
   if (!confirm('Customize ki saari settings default kar dein?')) return;
-  ['modes', 'modeIdx', 'cBot', 'cUser', 'cAccent', 'cExtra', 'cVol', 'cPitch', 'cRate', 'phVoice'].forEach(k => { try { localStorage.removeItem('as_' + k); } catch (e) {} });
+  ['modes', 'modeIdx', 'cBot', 'cUser', 'cAccent', 'cOrb', 'cExtra', 'cVol', 'cPitch', 'cRate', 'phVoice', 'vStyle', 'elVoice', 'gSens', 'gMode', 'gSpring', 'gAuto', 'gGrid', 'gSize', 'gAxis', 'gVib'].forEach(k => { try { localStorage.removeItem('as_' + k); } catch (e) {} });
   loadModes(); applyCustom(); openCust();
 };
-$('custBtn').onclick = () => { openCust(); pushPanel(); };
+// Gole ke rang: taiyaar rang ya apna chuno. Khaali = accent jaisa
+let orbPick = '';
+$('cOrb').oninput = () => { orbPick = $('cOrb').value; autoCust(); };
+[['', 'Accent jaisa'], ['#2bb8ff', 'Neela'], ['#22e58a', 'Hara'], ['#ff3b4e', 'Laal'], ['#a96bff', 'Jamuni'], ['#ff4fc3', 'Gulabi'], ['#ffc21a', 'Sunehra'], ['#dfe9ff', 'Safed']].forEach(([v, n]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.title = n; b.setAttribute('aria-label', n);
+  if (v) b.style.background = v; else b.textContent = '↺';
+  b.onclick = () => { orbPick = v; $('cOrb').value = v || $('cAccent').value; $('orbSw').querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); autoCust(); peekOn(); peekOff(1100); };
+  $('orbSw').appendChild(b);
+});
+$('custBtn').onclick = () => { if (!$('settings').hidden) commitSettings(); $('settings').hidden = true; openCust(); if (history.state && history.state.p) syncPanel(); else pushPanel(); };
 loadModes(); applyCustom(); fillModeSelects();
 
 // ---------- Chat UI ----------
 function addMsg(type, text) {
+  if (type === 'bot') text = fixFem(text);
   const d = document.createElement('div');
   d.className = 'msg ' + type;
   d.textContent = text;
   $('chat').appendChild(d);
   $('chat').scrollTop = $('chat').scrollHeight;
+  // Sirf suchna wale message 6 second baad hat jaate hain (button wale rehte hain)
+  if (type === 'sys') {
+    const bye = () => {
+      if (d.querySelector('button, a')) return;
+      if (/padh raha hoon\.\.\.$/.test(d.textContent)) { setTimeout(bye, 6000); return; }
+      d.classList.add('bye'); setTimeout(() => d.remove(), 500);
+    };
+    setTimeout(bye, 6000);
+  }
   return d;
 }
 
@@ -798,21 +980,47 @@ function fillVoices() {
   sel.value = get('phVoice');
 }
 function syncPanel() { document.body.classList.toggle('panel', !$('settings').hidden || !$('custom').hidden); }
-function closePanels() { $('settings').hidden = true; $('custom').hidden = true; syncPanel(); }
+function closePanels() { const was = !$('settings').hidden; $('settings').hidden = true; $('custom').hidden = true; $('custom').classList.remove('peek'); syncPanel(); if (was) commitSettings(); }
 function pushPanel() { try { history.pushState({ p: 1 }, ''); } catch (e) {} syncPanel(); }
 addEventListener('popstate', () => { if (!$('settings').hidden || !$('custom').hidden) closePanels(); });
 function goBack() { if (history.state && history.state.p) history.back(); else closePanels(); }
 $('backSet').onclick = goBack; $('backCust').onclick = goBack;
 $('setBtn').onclick = () => { openSettings(); pushPanel(); };
 $('closeSet').onclick = goBack;
-$('saveSet').onclick = async () => {
+
+// ---- Header mein naam (Jarvis) dabao -> Settings / Customize menu ----
+(() => {
+  const h = $('appTitle'), m = $('titleMenu');
+  const hide = () => { m.hidden = true; h.classList.remove('open'); };
+  const show = () => {
+    const r = h.getBoundingClientRect();
+    m.style.left = Math.max(10, Math.min(r.left, innerWidth - 230)) + 'px';
+    m.style.top = (r.bottom + 10) + 'px';
+    m.hidden = false; h.classList.add('open');
+  };
+  h.addEventListener('click', e => { e.stopPropagation(); m.hidden ? show() : hide(); });
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.hidden ? show() : hide(); } });
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  $('tmSet').onclick = () => { hide(); $('setBtn').click(); };
+  $('tmCust').onclick = () => {
+    hide();
+    $('settings').hidden = true; openCust();
+    if (history.state && history.state.p) syncPanel(); else pushPanel();
+  };
+})();
+// Settings: har badlav turant save; baaki asar (GPS, yaaddasht) panel band hote hi
+FIELDS.forEach(f => { const el = $(f); const sv = () => put(f, el.value.trim()); el.addEventListener('input', sv); el.addEventListener('change', sv); });
+let setDirty = false;
+FIELDS.forEach(f => { $(f).addEventListener('input', () => { setDirty = true; }); $(f).addEventListener('change', () => { setDirty = true; }); });
+async function commitSettings() {
   FIELDS.forEach(f => put(f, $(f).value.trim()));
-  goBack();
-  addMsg('sys', 'Settings save ho gayi ✅');
   hfLabel();
+  if (!setDirty) return;
+  setDirty = false;
   applyGps();
   await loadMem();
-};
+}
 $('clearMem').onclick = async () => {
   if (!confirm('Saari yaaddasht mita dein?')) return;
   facts = [];
@@ -824,27 +1032,38 @@ $('clearMem').onclick = async () => {
 let facts = [];
 function memUrl() { return `${FB}/assistant/${encodeURIComponent(get('fbId'))}/data.json`; }
 
+function cachedFacts() { try { const a = JSON.parse(get('factsCache')); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function cacheFacts() { put('factsCache', JSON.stringify(facts)); }
 async function loadMem() {
-  if (!get('fbId')) return;
+  facts = cachedFacts();
+  if (!get('fbId') || !navigator.onLine) return;
   try {
     const r = await fetch(memUrl());
+    if (!r.ok) return;
     const d = await r.json();
-    facts = (d && Array.isArray(d.facts)) ? d.facts : [];
+    const cloud = (d && Array.isArray(d.facts)) ? d.facts : [];
+    if (get('factsDirty') === '1') { facts = [...new Set([...cloud, ...facts])].slice(-100); cacheFacts(); await saveMem(); }
+    else { facts = cloud; cacheFacts(); }
   } catch (e) {
-    addMsg('sys', 'Yaaddasht load nahi hui (internet check karo)');
+    
   }
 }
 
 async function saveMem() {
+  cacheFacts();
   const wk = get('wk');
-  if (!get('fbId') || !wk) { addMsg('sys', 'Settings mein Firebase id aur secret key daalo, tabhi yaad save hoga'); return; }
+  if (!get('fbId') || !wk) return; // sirf phone mein save
+  put('factsDirty', '1');
+  if (!navigator.onLine) return;
   try {
     const r = await fetch(`${FB}/assistant/${encodeURIComponent(get('fbId'))}.json`, { method: 'PUT', body: JSON.stringify({ wk: wk, data: { facts: facts, ts: Date.now() } }) });
-    if (!r.ok) addMsg('sys', 'Yaad save nahi hua (error ' + r.status + '): Firebase Rules ya secret key check karo');
+    if (r.ok) put('factsDirty', '');
+    else addMsg('sys', 'Cloud par save nahi hua (error ' + r.status + '), phone mein save hai');
   } catch (e) {
-    addMsg('sys', 'Yaad save nahi hua (internet?)');
+    addMsg('sys', 'Cloud par save nahi hua, phone mein save hai');
   }
 }
+addEventListener('online', () => { loadMem(); });
 
 // ---------- Devices ----------
 function devices() {
@@ -872,7 +1091,7 @@ function sysPrompt() {
   const devs = Object.keys(devices());
   const U = get('cUser') || 'Deva', B = get('cBot') || 'Jarvis', M = curMode(), X = get('cExtra');
   return `Tum ${B} ho, ${U} ke personal assistant. ${U} Sikandrabad, India mein rehta hai.
-${locLine(U)}
+${isFem() ? 'Tum ek mahila AI ho, isliye apne baare mein hamesha striling mein bolo (jaise: main kar sakti hoon, main sun rahi hoon, main karungi). Andaaz saaf, tez aur bharosemand rakho.\n' : ''}${locLine(U)}
 Hamesha Hinglish (Roman Hindi) mein jawab do. Jab tak mode ya extra nirdesh kuch aur na kahe, chhota aur seedha rakho (1-3 line).
 Abhi ka mode: "${M.n}" — ${M.p}
 ${X ? 'Extra nirdesh (hamesha maano): ' + X + '\n' : ''}Agar ${U} koi nayi personal baat batata hai jo yaad rakhni chahiye, to jawab ke bilkul aakhir mein [[REMEMBER: baat]] likho.
@@ -929,6 +1148,10 @@ async function askAI(msgs) {
     ['Groq', () => askOpenAIStyle('https://api.groq.com/openai/v1/chat/completions', get('groqKey'), get('groqModel'), msgs)],
     ['OpenRouter', () => askOpenAIStyle('https://openrouter.ai/api/v1/chat/completions', get('orKey'), get('orModel'), msgs)]
   ];
+  if (get('localUrl')) {
+    const local = ['Offline AI', () => askOpenAIStyle(get('localUrl'), 'local', get('localModel'), msgs)];
+    if (navigator.onLine) tries.push(local); else tries.splice(0, tries.length, local);
+  }
   const errs = [];
   for (const [name, fn] of tries) {
     try { return await fn(); }
@@ -994,7 +1217,9 @@ async function askVisionAI(q, b64) {
 }
 
 // ---------- Jawab process karna ----------
-async function handleReply(reply) {
+async function handleReply(reply, fromWeb) {
+  // Website padhne wale jawab mein chhupe nirdesh se call/SMS/device/yaad na chale
+  if (fromWeb) reply = reply.replace(/\[\[(REMEMBER|DEVICE|OPEN|CALL|SMS|WHATSAPP|TORCH|CAL_ADD|HOOK):[\s\S]*?\]\]/g, '').replace(/\[\[BACKUP\]\]/g, '');
   const remember = [...reply.matchAll(/\[\[REMEMBER:\s*(.+?)\]\]/g)].map(m => m[1].trim());
   const devs = [...reply.matchAll(/\[\[DEVICE:\s*(.+?)\]\]/g)].map(m => m[1].trim());
   const wantsBackup = /\[\[BACKUP\]\]/.test(reply);
@@ -1034,7 +1259,7 @@ const BACKUP_WORDS = /(backup|back up|pen\s?drive|पेन\s?ड्राइव
 
 function buildBackup() {
   const settings = {};
-  ['gemModel','groqModel','groqVision','orModel','fbId','elVoice','speak'].forEach(k => settings[k] = get(k));
+  ['gemModel','groqModel','groqVision','orModel','fbId','elVoice','speak','shortcuts','wakeWord'].forEach(k => settings[k] = get(k));
   const data = { savedAt: new Date().toISOString(), facts: facts, settings: settings };
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const TAG = 'scr' + 'ipt';
@@ -1066,6 +1291,7 @@ let busy = false;
 async function send(text) {
   text = (text || '').trim();
   if (!text || busy) return;
+  if (localCommand(text)) return;
   busy = true;
   $('txt').value = '';
   addMsg('user', text);
@@ -1096,10 +1322,17 @@ async function send(text) {
   const wait = addTyping();
   backupAsked = false;
   try {
-    const reply = await askAI(hist.slice(-10));
+    let reply;
+    try {
+      if (!navigator.onLine && !get('localUrl')) throw 'internet nahi';
+      reply = await askAI(hist.slice(-10));
+    } catch (e) {
+      reply = offlineReply(text);
+      if (!reply) throw e;
+    }
     wait.remove();
     hist[hist.length - 1].content = short; // aage ke liye chhota karke rakho
-    const clean = await handleReply(reply);
+    const clean = await handleReply(reply, urls.length > 0);
     if (backupAsked || BACKUP_WORDS.test(text.replace(URL_RE, ''))) downloadBackup();
     hist.push({ role: 'assistant', content: clean || '(device chalaya)' });
     if (orbState === 'think') endTurn();
@@ -1107,7 +1340,7 @@ async function send(text) {
     wait.remove();
     hist.pop();
     stopVoice();
-    addMsg('sys', '❌ Koi AI nahi chala. ' + e + '\nSettings mein keys check karo.');
+    addMsg('sys', navigator.onLine ? '❌ Koi AI nahi chala. ' + e + '\nSettings mein keys check karo.' : '📴 Offline hoon. "help" likho to offline wale kaam dikhaunga.');
   }
   busy = false;
 }
@@ -1130,11 +1363,47 @@ function burst(n) {
   for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 1.2 + Math.random() * 3.2; BURST.push({ x: 0, y: 0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, sz: 0.8 + Math.random() * 1.8 }); }
   if (BURST.length > 220) BURST.splice(0, BURST.length - 220);
 }
+// ---- Gole ko ungali se 360° ghumao; chhodne par Customize > Gola ke hisaab se chalta hai ----
+var dYaw = 0, dPitch = 0, vYaw = 0, vPitch = 0, orbDrag = false, orbMoved = false, orbCoast = false, orbWas = false, autoAng = 0;
+const wrapA = a => a - Math.PI * 2 * Math.round(a / (Math.PI * 2));
+const vib = n => { if (G.vib && navigator.vibrate) { try { navigator.vibrate(n); } catch (_) {} } };
 (() => {
   const w = $('orbWrap');
-  const mv = e => { const r = $('orb').getBoundingClientRect(); tgX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); tgY = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); };
+  const mv = e => { if (orbDrag) return; const r = $('orb').getBoundingClientRect(); tgX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); tgY = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); };
   w.addEventListener('pointermove', mv); w.addEventListener('pointerdown', mv);
   w.addEventListener('pointerup', () => { tgX = tgY = 0; }); w.addEventListener('pointerleave', () => { tgX = tgY = 0; });
+  let id = null, lx = 0, ly = 0, sx = 0, sy = 0, lt = 0;
+  const cap = v => Math.max(-0.6, Math.min(0.6, v));
+  w.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; lx = sx = e.clientX; ly = sy = e.clientY; lt = performance.now(); orbMoved = false; });
+  w.addEventListener('pointermove', e => {
+    if (e.pointerId !== id) return;
+    if (!orbDrag) {
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;   // chhota tap = bolna shuru
+      orbDrag = orbMoved = orbWas = true; orbCoast = false; vYaw = vPitch = 0; tgX = tgY = 0; lt = performance.now();
+      try { w.setPointerCapture(id); } catch (_) {}
+      vib(8);
+    }
+    const now = performance.now(), f = Math.max(1, now - lt) / 16.67; lt = now;
+    const ax = (e.clientX - lx) * 0.014 * G.sens, ay = G.axis === 'x' ? 0 : (e.clientY - ly) * 0.014 * G.sens;
+    dYaw += ax; dPitch += ay;
+    vYaw = cap(vYaw * 0.5 + ax / f * 0.5); vPitch = cap(vPitch * 0.5 + ay / f * 0.5);
+    lx = e.clientX; ly = e.clientY;
+  });
+  const end = e => {
+    if (e.pointerId !== id) return;
+    id = null;
+    if (orbDrag) {
+      orbDrag = false;
+      if (performance.now() - lt > 80) vYaw = vPitch = 0;   // ruk kar chhoda to jhatka nahi
+      if (G.mode === 'stay') { vYaw = vPitch = 0; orbWas = false; dYaw = wrapA(dYaw); dPitch = wrapA(dPitch); }
+      else if (G.mode === 'spin' && Math.hypot(vYaw, vPitch) > 0.02) orbCoast = true;
+      else { vYaw = vPitch = 0; dYaw = wrapA(dYaw); dPitch = wrapA(dPitch); }
+      setTimeout(() => { orbMoved = false; }, 80);
+    }
+  };
+  w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
+  // ghumane ke baad ungali uthane par mic na chale
+  document.addEventListener('click', e => { if (orbMoved && w.contains(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
 function setOrb(s) {
   if (s !== orbState) { shock(s === 'off' ? 0.6 : 1); burst(s === 'off' ? 10 : 26); }
@@ -1170,29 +1439,57 @@ for (let lo = 0; lo < 180; lo += 22.5) {
   SPH.push(p);
 }
 // Chamakte kan (particles) jo tirchhe gol raaston par ghoomte hain
-const PARTS = Array.from({ length: 320 }, () => ({
+const PARTS = Array.from({ length: 300 }, () => ({
   r: 0.75 + Math.random() * 0.75, a: Math.random() * 6.283,
   s: (0.3 + Math.random()) * (Math.random() < 0.5 ? -1 : 1),
   tilt: Math.random() * Math.PI, flat: 0.25 + Math.random() * 0.5,
-  sz: 0.5 + Math.random() * 1.6, tw: Math.random() * 6.283
+  sz: 0.4 + Math.random() * 1.1, tw: Math.random() * 6.283
 }));
 // Roshni ki lakeerein (rays)
-const RAYS = Array.from({ length: 16 }, (_, i) => ({
-  a: i / 16 * 6.283 + Math.random() * 0.3, l: 0.9 + Math.random() * 0.9,
+const RAYS = Array.from({ length: 14 }, (_, i) => ({
+  a: i / 14 * 6.283 + Math.random() * 0.3, l: 0.9 + Math.random() * 0.9,
   sp: (Math.random() - 0.5) * 0.3, ph: Math.random() * 6.283
 }));
-let lastT = 0;
+// Atom ki ring: [jhukav, radius, chapta-pan, ghoomna (minus = ulta), electron speed]
+const ORBITS = [
+  [0, 170, 0.34, 0.00022, 0.0031],
+  [1.047, 166, 0.3, -0.00028, -0.0036],
+  [2.094, 170, 0.34, 0.00018, 0.0027],
+  [0.524, 138, 0.42, -0.0004, 0.0042],
+  [2.618, 134, 0.4, 0.00034, -0.0039]
+];
+let lastT = 0, partN = 300, cost = 3;
 
 function drawOrb(t) {
-  const c = $('orb'), dpr = window.devicePixelRatio || 1, S = 360;
-  if (c.width !== S * dpr || c.height !== S * dpr) { c.width = c.height = S * dpr; }
+  const c = $('orb'), S = 360, dpr = Math.min(4, Math.max(2, (c.clientWidth || S) / S * (window.devicePixelRatio || 1)));
+  const px = Math.round(S * dpr);
+  if (c.width !== px) { c.width = c.height = px; }
   const x = c.getContext('2d');
   x.setTransform(dpr, 0, 0, dpr, 0, 0);
   x.globalCompositeOperation = 'destination-out';
-  x.fillStyle = 'rgba(0,0,0,0.38)'; x.fillRect(0, 0, S, S);   // halki motion-trail
+  const dt = Math.max(1, Math.min(50, t - (lastT || t))); lastT = t;
+  const k60 = dt / 16.67, ease = a => 1 - Math.pow(1 - a, k60);
+  x.fillStyle = 'rgba(0,0,0,' + ease(0.34) + ')'; x.fillRect(0, 0, S, S);   // motion-trail
   x.globalCompositeOperation = 'source-over';
-  const dt = Math.min(50, t - (lastT || t)); lastT = t;
-  tiltX += (tgX - tiltX) * 0.08; tiltY += (tgY - tiltY) * 0.08;
+  const work = performance.now();
+  tiltX += (tgX - tiltX) * ease(0.08); tiltY += (tgY - tiltY) * ease(0.08);
+  // Ungali hatane par gola: jhatke se ghoome / spring se wapas / wahin ruke
+  if (!orbDrag && G.mode !== 'stay' && (dYaw || dPitch || vYaw || vPitch)) {
+    if (orbCoast) {
+      const fr = Math.pow(0.96, k60);
+      vYaw *= fr; vPitch *= fr; dYaw += vYaw * k60; dPitch += vPitch * k60;
+      if (Math.hypot(vYaw, vPitch) < 0.01) { orbCoast = false; vYaw = vPitch = 0; dYaw = wrapA(dYaw); dPitch = wrapA(dPitch); }
+    } else {
+      const sp = G.spring, kS = 0.018 * sp * sp, cD = 0.16 * sp;
+      vYaw += (-dYaw * kS - vYaw * cD) * k60; vPitch += (-dPitch * kS - vPitch * cD) * k60;
+      dYaw += vYaw * k60; dPitch += vPitch * k60;
+      if (Math.abs(dYaw) < 0.0008 && Math.abs(dPitch) < 0.0008 && Math.abs(vYaw) < 0.0008 && Math.abs(vPitch) < 0.0008) {
+        dYaw = dPitch = vYaw = vPitch = 0;
+        if (orbWas) { orbWas = false; vib(12); }
+      }
+    }
+  }
+  autoAng += dt * 0.0005 * (orbDrag ? 0.2 : 1) * G.auto * (orbState === 'think' ? 3 : 1);
 
   // Awaaz ke hisaab se level
   let target = 0;
@@ -1200,8 +1497,8 @@ function drawOrb(t) {
   else if (orbState === 'speak') { const lv = audioLevel(); target = lv !== null ? lv : Math.max(bump, 0.35 + Math.random() * 0.5); }
   else if (orbState === 'think') target = 0.18;
   else target = 0.06 + 0.04 * Math.sin(t / 700); // aaram se saans leta hua
-  bump *= 0.9;
-  level += (target - level) * 0.18;
+  bump *= Math.pow(0.9, k60);
+  level += (target - level) * ease(0.18);
 
   const cx = S / 2, spd = orbState === 'think' ? 3 : 1;
   const R = 78 * (1 + level * 0.18);
@@ -1215,32 +1512,7 @@ function drawOrb(t) {
   g.addColorStop(1, rgba(ORB.a, 0));
   x.fillStyle = g; x.fillRect(0, 0, S, S);
 
-  // 1b) Jarvis HUD: ghoomte arcs, ticks aur sunte waqt lehrein
-  const R0 = 78, hudA = 0.28 + level * 0.5;
-  x.lineWidth = 1.6;
-  x.strokeStyle = rgba(ORB.m, hudA);
-  const ARCS = [[1.42, 0.0005, [[0, 1.1], [1.5, 2.3], [3.2, 4.8]]], [1.6, -0.0003, [[0.4, 2.6], [3.5, 5.7]]]];
-  for (const [k, sp, segs] of ARCS) {
-    const rot = t * sp * spd;
-    for (const [a0, a1] of segs) { x.beginPath(); x.arc(cx, cy, R0 * k, a0 + rot, a1 + rot); x.stroke(); }
-  }
-  const tr = R0 * 1.8, trot = -t * 0.0001 * spd;
-  for (const long of [false, true]) {
-    x.beginPath();
-    for (let i = 0; i < 72; i++) {
-      if ((i % 6 === 0) !== long) continue;
-      const a = i / 72 * 6.283 + trot, in_ = tr - (long ? 9 : 4);
-      x.moveTo(cx + Math.cos(a) * tr, cy + Math.sin(a) * tr);
-      x.lineTo(cx + Math.cos(a) * in_, cy + Math.sin(a) * in_);
-    }
-    x.lineWidth = long ? 1.5 : 1;
-    x.strokeStyle = rgba(ORB.l, (long ? 0.55 : 0.22) * (0.6 + hudA));
-    x.stroke();
-  }
-  // chalta hua scanner bindu
-  const sa = t * 0.0012 * spd;
-  x.fillStyle = rgba(ORB.w, 0.9);
-  x.beginPath(); x.arc(cx + Math.cos(sa) * R0 * 1.6, cy + Math.sin(sa) * R0 * 1.6, 2.4, 0, 6.283); x.fill();
+  const R0 = 78;
   if (orbState === 'listen' || orbState === 'speak') {
     for (let k = 0; k < 3; k++) {
       const ph = ((t / (orbState === 'listen' ? 1500 : 900)) + k / 3) % 1;
@@ -1251,7 +1523,7 @@ function drawOrb(t) {
   }
 
   // 2) Ghoomta jaali wala globe
-  const ry = t * 0.0005 * spd + tiltX * 0.7, rx = 0.45 + Math.sin(t * 0.0003) * 0.15 + tiltY * 0.5;
+  const ry = autoAng + tiltX * 0.7 + dYaw, rx = 0.45 + Math.sin(t * 0.0003) * 0.15 + tiltY * 0.5 + dPitch;
   const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
   x.lineWidth = 1;
   for (const line of SPH) {
@@ -1262,7 +1534,7 @@ function drawOrb(t) {
       const X = cx + x1 * R, Y = cy + y2 * R;
       i ? x.lineTo(X, Y) : x.moveTo(X, Y);
     });
-    x.strokeStyle = rgba(ORB.m, 0.35 + level * 0.35);
+    x.strokeStyle = rgba(ORB.m, Math.min(1, (0.35 + level * 0.35) * G.grid));
     x.stroke();
   }
 
@@ -1284,7 +1556,8 @@ function drawOrb(t) {
 
   // 4) Chamakte kan — tirchhe gol raaston par, awaaz par tez aur door
   const boost = 1 + level * 2.5;
-  for (const p of PARTS) {
+  for (let pi = 0; pi < partN; pi++) {
+    const p = PARTS[pi];
     p.a += p.s * 0.0012 * dt * spd * boost;
     const rr = R * p.r * (1 + level * 0.35);
     const ex = Math.cos(p.a) * rr, ey = Math.sin(p.a) * rr * p.flat;
@@ -1307,24 +1580,11 @@ function drawOrb(t) {
     x.beginPath(); x.moveTo(cx + cs * br, cy + sn * br); x.lineTo(cx + cs * (br + h), cy + sn * (br + h)); x.stroke();
   }
 
-  // 4c) ULTRA: 3 comet (dumketu) tail ke saath
-  for (let k = 0; k < 3; k++) {
-    const sp = (0.0006 + k * 0.00028) * spd * (1 + level * 2.2), tilt = k * 1.05 + 0.4, ea = R * (1.5 + k * 0.17), eb = R * (0.62 + k * 0.2);
-    const ct = Math.cos(tilt), st = Math.sin(tilt);
-    for (let j = 16; j >= 0; j--) {
-      const ang = t * sp * (k % 2 ? -1 : 1) - j * 0.055 * (k % 2 ? -1 : 1);
-      const ex = Math.cos(ang) * ea, ey = Math.sin(ang) * eb;
-      const X = cx + ex * ct - ey * st, Y = cy + ex * st + ey * ct, f = 1 - j / 17;
-      x.fillStyle = rgba(j === 0 ? ORB.w : ORB.l, f * f * 0.9);
-      x.beginPath(); x.arc(X, Y, 0.6 + f * (j === 0 ? 3 : 1.6), 0, 6.283); x.fill();
-    }
-  }
-
   // 4d) ULTRA: bijli (jab awaaz tez ho)
   if (level > 0.5) {
     const nb = level > 0.8 ? 2 : 1;
     for (let b = 0; b < nb; b++) {
-      if (Math.random() > 0.4) continue;
+      if (Math.random() > 0.4 * k60) continue;
       let a = Math.random() * 6.283, px = cx, py = cy;
       const segs = 7, L = R * (1.1 + Math.random() * 0.5) / segs;
       x.beginPath(); x.moveTo(px, py);
@@ -1348,17 +1608,48 @@ function drawOrb(t) {
   // 4f) ULTRA: tap par kanon ki bauchhar
   BURST = BURST.filter(b => b.life > 0.02);
   for (const b of BURST) {
-    b.x += b.vx * dt * 0.06; b.y += b.vy * dt * 0.06; b.vx *= 0.985; b.vy *= 0.985; b.life -= dt * 0.0011;
+    b.x += b.vx * dt * 0.06; b.y += b.vy * dt * 0.06; b.vx *= Math.pow(0.985, k60); b.vy *= Math.pow(0.985, k60); b.life -= dt * 0.0011;
     x.fillStyle = rgba(ORB.w, Math.max(0, b.life));
     x.beginPath(); x.arc(cx + b.x * 12, cy + b.y * 12, b.sz * b.life + 0.3, 0, 6.283); x.fill();
   }
 
+  // 4g) Aurora: lehrati roshni ki parten
+  for (let k = 0; k < 4; k++) {
+    x.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const a = i / 120 * 6.283;
+      const w = Math.sin(a * (3 + k) + t * 0.0018 * (k % 2 ? -1 : 1) * spd) + 0.5 * Math.sin(a * (7 + k) - t * 0.0027);
+      const rr = R * (0.72 + k * 0.09) + w * R * (0.035 + level * 0.13);
+      const X = cx + Math.cos(a) * rr, Y = cy + Math.sin(a) * rr;
+      i ? x.lineTo(X, Y) : x.moveTo(X, Y);
+    }
+    x.closePath();
+    x.strokeStyle = rgba(k % 2 ? ORB.l : ORB.a, 0.28 + level * 0.3); x.lineWidth = 1.4; x.stroke();
+  }
+  // 4h) Atom wali tirchhi 3D ring, electron ke saath (peeche halki, saamne tez)
+  for (const [tilt, rad, flat, turn, sp] of ORBITS) {
+    const rot = tilt + t * turn * spd, rr = rad + level * 8, ry2 = rr * flat;
+    const cr_ = Math.cos(rot), sr_ = Math.sin(rot);
+    for (const [a0, a1, al, w] of [[Math.PI, 6.283, 0.3, 1.4], [0, Math.PI, 0.9, 2.4]]) {
+      x.beginPath(); x.ellipse(cx, cy, rr, ry2, rot, a0, a1);
+      x.strokeStyle = rgba(ORB.a, al * 0.22); x.lineWidth = w * 4; x.stroke();
+      x.strokeStyle = rgba(ORB.l, al); x.lineWidth = w; x.stroke();
+    }
+    const head = t * sp * spd * (1 + level * 0.6), dir = sp > 0 ? 1 : -1;
+    for (let j = 22; j >= 0; j--) {
+      const a = head - j * 0.045 * dir, ex = Math.cos(a) * rr, ey = Math.sin(a) * ry2, f = 1 - j / 23;
+      const depth = 0.7 + 0.3 * Math.sin(a);
+      x.fillStyle = rgba(j ? ORB.l : ORB.w, f * f * depth);
+      x.beginPath(); x.arc(cx + ex * cr_ - ey * sr_, cy + ex * sr_ + ey * cr_, (0.6 + f * (j ? 2.4 : 5.5)) * depth, 0, 6.283); x.fill();
+    }
+  }
+
   // 5) Beech ka dhadakta suraj
-  const cr = R * (0.28 + level * 0.14);
+  const cr = R * (0.17 + level * 0.1);
   g = x.createRadialGradient(cx, cy, 0, cx, cy, cr * 2.4);
   g.addColorStop(0, rgba(ORB.w, 1));
-  g.addColorStop(0.25, rgba(ORB.l, 0.95));
-  g.addColorStop(0.5, rgba(ORB.a, 0.55));
+  g.addColorStop(0.2, rgba(ORB.l, 0.85));
+  g.addColorStop(0.45, rgba(ORB.a, 0.35));
   g.addColorStop(1, rgba(ORB.a, 0));
   x.fillStyle = g;
   x.beginPath(); x.arc(cx, cy, cr * 2.4, 0, 6.283); x.fill();
@@ -1368,6 +1659,10 @@ function drawOrb(t) {
   g.addColorStop(0, rgba(ORB.a, 0)); g.addColorStop(0.5, rgba(ORB.w, 0.55 + level * 0.4)); g.addColorStop(1, rgba(ORB.a, 0));
   x.fillStyle = g; x.fillRect(cx - fl, cy - 1.2, fl * 2, 2.4);
   x.globalCompositeOperation = 'source-over';
+
+  // Phone dheema pade to kan kam karo, taaki animation makkhan rahe
+  cost += (performance.now() - work - cost) * 0.05;
+  if (cost > 5.5 && partN > 200) partN -= 4; else if (cost < 3 && partN < PARTS.length) partN += 2;
 
   orbRAF = requestAnimationFrame(drawOrb);
 }
@@ -1394,7 +1689,7 @@ $('hfBtn').onclick = e => {
   put('handsFree', hfOn() ? 'off' : 'on');
   hfLabel();
   if (!hfOn()) hfActive = false;
-  addMsg('sys', hfOn() ? '🔁 Lagatar sunna ON — ek baar gole par tap karo, phir mic khud on rahega. Rokne ke liye gole par tap karo.' : '🔁 Lagatar sunna OFF');
+  
 };
 
 $('orbWrap').onclick = () => {
@@ -1461,6 +1756,7 @@ function speakBrowser(text, done) {
   u.lang = 'hi-IN';
   const want = get('phVoice');
   let v = want ? speechSynthesis.getVoices().find(x => x.name === want) : null;
+  if (!v && isFem()) v = bestFemale();
   if (!v) v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith('hi'));
   if (v) { u.voice = v; u.lang = v.lang; }
   u.pitch = vPitch();
@@ -1474,6 +1770,7 @@ function speakBrowser(text, done) {
 // ---------- Bolna aur sunna ----------
 async function speak(text) {
   if (get('speak') !== 'on') return;
+  text = fixFem(text);
   stopSpeaking();
   const id = speakId;
   const clean = text.replace(/[*#_`]/g, '');
@@ -1483,7 +1780,7 @@ async function speak(text) {
     speakTimer = setTimeout(() => { if (orbState === 'speak') endTurn(); }, clean.length * 120 + 15000);
   }
   const done = () => { if (id === speakId && orbState === 'speak') endTurn(); };
-  if (get('elKey')) {
+  if (get('elKey') && navigator.onLine) {
     try { await speakEleven(clean, id, done); return; }
     catch (e) {
       if (id !== speakId) return;
@@ -1511,8 +1808,10 @@ function startListening() {
   setOrb('listen');
   if (!SR) { orbError('Mic support nahi — Chrome mein https par kholo'); return; }
   let got = false;
+  const wasWaking = stopWake();
   rec = new SR();
   rec.lang = 'hi-IN';
+  if (!navigator.onLine && 'processLocally' in rec) rec.processLocally = true;
   rec.interimResults = false;
   rec.onstart = () => setOrb('listen');
   rec.onsoundstart = rec.onspeechstart = () => { speechActive = true; };
@@ -1532,14 +1831,16 @@ function startListening() {
     const why = {
       'not-allowed': 'Mic ki permission nahi mili — Allow karo / https par kholo',
       'no-speech': 'Kuch suna nahi — dobara 🎤 dabao',
-      'network': 'Internet nahi hai',
+      'network': 'Offline mic is phone par nahi chalta, type karke likho',
+      'language-not-supported': 'Offline Hindi pack nahi hai, type karke likho',
       'audio-capture': 'Mic nahi mila'
     }[e.error] || ('Mic error: ' + e.error);
     hfActive = false;
     orbError(why);
   };
   rec.onresult = e => { got = true; hfMiss = 0; send(e.results[0][0].transcript); };
-  try { rec.start(); } catch (e) { orbError('Mic shuru nahi hua: ' + e.message); }
+  const r = rec;
+  setTimeout(() => { if (rec !== r || orbState === 'off') return; try { r.start(); } catch (e) { orbError('Mic shuru nahi hua: ' + e.message); } }, wasWaking ? 350 : 0);
 }
 
 // ---------- Camera ----------
@@ -1633,7 +1934,7 @@ $('camAsk').onclick = () => {
   if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const x = c.getContext('2d');
   let W = 0, H = 0, dpr = 1;
-  const P = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.4, v: 0.00002 + Math.random() * 0.00007, dr: (Math.random() - 0.5) * 0.00003, tw: Math.random() * 6.283 }));
+  const P = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.4, v: 0.00002 + Math.random() * 0.00007, dr: (Math.random() - 0.5) * 0.00003, tw: Math.random() * 6.283 }));
   const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; };
   size(); addEventListener('resize', size);
   let last = 0;
@@ -1646,7 +1947,6 @@ $('camAsk').onclick = () => {
       if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
       const a = 0.12 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.0018 + p.tw));
       x.fillStyle = rgba(ORB.l, a);
-      x.shadowColor = rgba(ORB.a, a); x.shadowBlur = 6;
       x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, 6.283); x.fill();
     }
     requestAnimationFrame(f);
@@ -1689,7 +1989,7 @@ async function onPos(pos) {
   if (moved || !LOC.place) { const p = await reverseGeo(c.latitude, c.longitude); if (p && LOC) { LOC.place = p; locUI(); } }
 }
 function locErr(e, manual) {
-  if (e && e.code === 1) { LOCDENIED = true; if (manual || !locErr.shown) addMsg('sys', '📍 Location ki permission nahi mili. Browser/app ki settings mein Allow karo.'); locErr.shown = true; }
+  if (e && e.code === 1) { LOCDENIED = true; if (manual) addMsg('sys', '📍 Location ki permission nahi mili. Browser/app ki settings mein Allow karo.'); locErr.shown = true; }
   else if (manual) addMsg('sys', '📍 Location abhi nahi mili, khule aasmaan ke neeche dobara try karo.');
   locUI();
 }
@@ -1988,6 +2288,276 @@ addEventListener('message', e => {
   } catch (err) {}
 });
 
+// ---------- Lines wali list: naam | value ----------
+function pairs(k) {
+  return get(k).split('\n').map(l => { const i = l.indexOf('|'); return i > 0 ? { n: l.slice(0, i).trim(), v: l.slice(i + 1).trim() } : null; }).filter(x => x && x.n && x.v);
+}
+function setPair(k, n, v) {
+  const list = pairs(k).filter(x => x.n.toLowerCase() !== n.toLowerCase());
+  if (v) list.push({ n, v });
+  put(k, list.map(x => x.n + ' | ' + x.v).join('\n'));
+}
+
+// ---------- Chat se API key (AI ya cloud ko kabhi nahi jaati) ----------
+const KEY_RE = /(sk-or-[\w-]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[\w-]{30,}|AQ\.[\w-]{30,}|sk_[a-f0-9]{30,}|sk-[\w-]{20,})/g;
+function keySlot(k, text) {
+  if (k.startsWith('sk-or-')) return ['orKey', 'OpenRouter'];
+  if (k.startsWith('gsk_')) return ['groqKey', 'Groq'];
+  if (k.startsWith('sk_')) return ['elKey', 'ElevenLabs'];
+  if (k.startsWith('AIza') || k.startsWith('AQ.')) return /you\s?tube|\byt\b/i.test(text) ? ['ytKey', 'YouTube'] : ['gemKey', 'Gemini'];
+  return null;
+}
+
+// ---------- Local command (bina internet, bina AI) ----------
+function say(t) {
+  addMsg('bot', t);
+  if (get('speak') === 'on') speak(t); else if (voiceMode) endTurn();
+}
+const OPEN_RE = /(^|\s)(khol(o|na)?( (do|de|kar ?do|kar ?de))?|open( (karo|kar ?do|kar ?de|kro))?|खोलो|खोल दो|खोल दे|dikhao|dikha ?do|chalao)(?=\s|$|[.!?])/i;
+const SAVE_RE = /(^|\s)(yaad (rakh(na|o| lo| le| lena)?|kar ?lo|kar ?le)|save (karo|kar ?lo|kar ?le|kar ?do)|याद रख(ना|ो| लो)?)(?=\s|$|[.!?,:])/i;
+const LINK_RE = /((?:https?|rtsp):\/\/[^\s]+|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?:\/[^\s]*)?)/i;
+const stripWords = t => t.replace(SAVE_RE, ' ').replace(OPEN_RE, ' ')
+  .replace(/(^|\s)(bhai|yaar|please|plz|isko|isse|ise|ye|yeh|yah|le|lo|tera|mera|mere|meri|ka|ki|ke|ko|hai|address|adress|pata|link|url|aur|and|to)(?=\s|$|[.!?,:])/gi, ' ')
+  .replace(/[|=:,]+/g, ' ').replace(/\s+/g, ' ').trim();
+function normLink(u) { return /^[a-z]+:\/\//i.test(u) ? u : (/^(\d{1,3}\.){3}\d/.test(u) ? 'http://' : 'https://') + u; }
+function openTarget(v) {
+  if (/^rtsp:/i.test(v)) { say('RTSP link browser mein nahi khulta. 📹 CCTV ke liye go2rtc jaisa converter lagao.'); return; }
+  const isLink = /^https?:\/\//i.test(v) || /^[^\s]+\.[a-z]{2,}(\/[^\s]*)?$/i.test(v) || LINK_RE.test(v);
+  const href = isLink ? normLink(v) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v);
+  addAction('🔗', 'Kholo: ' + v + ' (na khule to dabao)', href);
+  phoneDo('open', {}, href);
+}
+// ---------- Hello / haal-chaal (bina internet, bina AI: online aur offline dono mein) ----------
+var haalWait = 0, lastGreet = -1;
+const pickR = arr => { let i; do { i = Math.floor(Math.random() * arr.length); } while (arr.length > 1 && i === lastGreet); lastGreet = i; return arr[i]; };
+const G_WORD = '(?:hello|hallo|helo|hell+o+|hi+|hey+|hay|namaste|namaskar|pranam|ram ram|radhe radhe|jai (?:shree|shri) (?:ram|krishna)|jai hind|salam|salaam|assalam(?:u)? ?(?:alaikum|walaikum)|good (?:morning|afternoon|evening|night)|gm|suprabhat|नमस्ते|नमस्कार|हेलो|हैलो|हाय|हे|प्रणाम|सलाम|राम राम|सुप्रभात)';
+const H_WORD = '(?:kaise ho|kaisa hai|kaise hain|kaisi ho|kya haal(?: hai| chaal)?|haal ?chaal|kya hal(?: hai)?|how are you|how r u|how are u|sab theek|kya chal raha(?: hai)?|कैसे हो|कैसा है|क्या हाल(?: है)?|हाल ?चाल|सब ठीक)';
+const FILL = '(?:jarvis|bhai|bhaiya|yaar|ji|dost|sir|boss|assistant|e ?8|ho|hai|to|aur|batao|bataiye|जी|भाई|यार|दोस्त)';
+function greetReply(low, raw) {
+  const U = get('cUser') || 'Deva', B = get('cBot') || 'Jarvis';
+  const t = ' ' + low.replace(/[,!?.।]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const strip = re => t.replace(new RegExp('(^|\\s)' + re + '(?=\\s|$)', 'gi'), ' ');
+  // 1) Pehle ka sawaal "kaise ho" tha, ab user ne apna haal bataya
+  const isHello = new RegExp('(^|\\s)(?:' + G_WORD + '|' + H_WORD + ')(?=\\s|$)', 'i').test(t);
+  if (!isHello && haalWait && Date.now() - haalWait < 180000) {
+    const w = t.trim().split(/\s+/).length;
+    if (w <= 5 && !OPEN_RE.test(t) && !SAVE_RE.test(t) && !LINK_RE.test(t)) {
+      const bad = /(theek|thik|achha|accha|badhiya|badiya|mast|sahi|ठीक|अच्छा)\s*(nahi|nhi|nai|नहीं)|(nahi|nhi|नहीं)\s*(theek|thik|achha|accha|badhiya|ठीक|अच्छा)|\b(udaas|udas|dukhi|pareshan|pareshaan|thaka|thak gaya|thaki|bimar|bimaar|bukhar|sad|tension|bore|neend|dard|ghabra|bura|kharab|so-so|soso)\b|(?:^|\s)(?:उदास|दुखी|परेशान|थका|बीमार|बुरा|खराब)(?=\s|$)/i;
+      const good = /\b(theek|thik|badhiya|badiya|badhia|mast|achha|accha|acha|ekdum|fine|good|great|awesome|maze|majje|zabardast|first class|bindaas|bindas|khush)\b|(?:^|\s)(?:ठीक|बढ़िया|बढ़ियां|अच्छा|मस्त|ज़बरदस्त|मज़े)(?=\s|$|\s*(?:हूँ|हूं|है|हैं|हो))/i;
+      if (bad.test(t)) { haalWait = 0; return pickR([
+        'Arre, sunkar bura laga ' + U + '. Thoda aaraam kar lo, paani pee lo. Chaho to bata do kya hua, ya main kuch madad kar sakta hoon?',
+        'Samajh sakta hoon ' + U + '. Kabhi-kabhi aisa din hota hai. Main yahin hoon, batao kaise madad karun?']); }
+      if (good.test(t)) { haalWait = 0; return pickR([
+        'Ye sunkar bahut achha laga ' + U + '! Bolo, aaj main kya kar sakta hoon?',
+        'Wah, badhiya! Mera bhi mood ek dum mast ho gaya. Ab batao kya kaam hai?',
+        'Zabardast ' + U + '! Chalo, ab hukum karo.']); }
+    }
+  }
+  // 2) Seedha hello / namaste / kaise ho (aur kuch nahi)
+  let r = t, gr = false, hr = false;
+  r = strip(H_WORD); hr = r !== t; const r2 = r.replace(new RegExp('(^|\\s)' + G_WORD + '(?=\\s|$)', 'gi'), ' '); gr = r2 !== r; r = r2;
+  r = r.replace(new RegExp('(^|\\s)(?:' + B.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '|' + FILL.slice(3, -1) + ')(?=\\s|$)', 'gi'), ' ').replace(/\s+/g, ' ').trim();
+  if (r || !(gr || hr)) return '';
+  const hr24 = new Date().getHours();
+  const tod = /morning|suprabhat|सुप्रभात/.test(t) ? 'Suprabhat' : /afternoon/.test(t) ? 'Namaste, shubh dopahar' : /evening/.test(t) ? 'Shubh sandhya' : /night/.test(t) ? 'Shubh ratri' : '';
+  if (/night/.test(t) && !/good (morning|afternoon|evening)/.test(t)) { haalWait = 0; return 'Shubh ratri ' + U + '! Aaj ka din kaisa raha? Achhi neend lena. 🌙'; }
+  haalWait = Date.now();
+  if (hr && !gr) return pickR([
+    'Main ekdum badhiya hoon, shukriya! Tum batao ' + U + ', kaise ho?',
+    'Bilkul mast! Tum batao ' + U + ', aaj ka din kaisa ja raha hai?',
+    'Main theek hoon, tumhari duaon se. Tum kaise ho ' + U + '?']);
+  if (hr && gr) return pickR([
+    'Namaste ' + U + '! Main badhiya hoon. Tum batao, kaise ho?',
+    'Hello ' + U + '! Sab mast. Aur tum, kya haal-chaal hain?']);
+  if (tod) return tod + ' ' + U + '! Kaise ho? Sab theek chal raha hai?';
+  return pickR([
+    (tod || 'Namaste') + ' ' + U + '! Kaise ho? Sab theek chal raha hai?',
+    'Hello ' + U + '! Kya haal-chaal hain? Aaj ka din kaisa ja raha hai?',
+    'Arre ' + U + ', ' + (tod || 'namaste') + '! Kaisa chal raha hai sab? ' + B + ' haazir hai.',
+    'Hello ' + U + '! Tumhe sunkar achha laga. Tum batao, kaise ho?']);
+}
+
+function localCommand(text) {
+  const low = text.toLowerCase().replace(/[.!?]+$/, '').trim();
+  const show = t => { $('txt').value = ''; addMsg('user', t); return true; };
+  { const gm = greetReply(low, text); if (gm) { show(text); say(gm); return true; } }
+
+  // 1) API key
+  const keys = text.match(KEY_RE);
+  if (keys) {
+    show(text.replace(KEY_RE, '••••key••••'));
+    const done = [], unknown = [];
+    keys.forEach(k => { const slot = keySlot(k, text); if (slot) { put(slot[0], k); done.push(slot[1]); } else unknown.push(k); });
+    if (done.length) say('🔐 ' + done.join(', ') + ' ki key is phone mein save kar li. Ab se use karunga.');
+    if (unknown.length) say('Ye key kis service ki hai, main pehchaan nahi paaya, isliye save nahi ki.');
+    return true;
+  }
+
+  // 2) CCTV
+  let m = text.match(/^\s*(?:cctv|camera)\s+(?:add|jodo)\s+(.+?)\s+((?:https?|rtsp):\/\/\S+|(?:\d{1,3}\.){3}\d{1,3}\S*)\s*$/i);
+  if (m) {
+    show(text.replace(/\/\/[^\/\s]*@/, '//••••@'));
+    setPair('cams', m[1].trim(), normLink(m[2]));
+    say('📹 ' + m[1].trim() + ' camera jod diya. "cctv dikhao" bolo.');
+    return true;
+  }
+  const cam = pairs('cams').find(c => low.includes(c.n.toLowerCase()));
+  if (/cctv|सीसीटीवी/.test(low) || (cam && /camera|कैमरा/.test(low))) {
+    show(text);
+    if (/band|बंद|close/.test(low)) closeCctv(); else openCctv(cam && cam.n);
+    return true;
+  }
+
+  // 3) Shortcut bhoolna
+  m = low.match(/^(.+?)\s+(?:wala\s+)?(?:shortcut|address|pata|link)?\s*(?:bhool ?ja(?:o)?|hata ?do|delete karo)$/);
+  if (m) {
+    const s = pairs('shortcuts').find(x => x.n.toLowerCase() === stripWords(m[1]).toLowerCase());
+    if (s) { show(text); setPair('shortcuts', s.n, ''); say('🗑 ' + s.n + ' bhool gaya.'); return true; }
+  }
+
+  // 4) Link / pata: yaad rakho ya kholo
+  const link = text.match(LINK_RE) || ((SAVE_RE.test(text) || OPEN_RE.test(text)) && findUrls(text).length ? [findUrls(text)[0]] : null);
+  // summary/padhne wali baat aur YouTube pehle ki tarah chalein
+  const wantOpen = /(khol|open|खोल)/i.test(text) && !/(batao|bata |padh|summary|samjha|बताओ|पढ़)/i.test(text);
+  if (link && !YT_RE.test(text) && (SAVE_RE.test(text) || wantOpen)) {
+    show(text);
+    const raw = link[0].replace(/[.,!?;]+$/, '');
+    const bare = raw.replace(/^https:\/\//, '');
+    const name = stripWords(text.replace(raw, ' ').replace(bare, ' '));
+    if (SAVE_RE.test(text)) {
+      if (!name) { say('Is link ka naam bhi likho, jaise: "bank ' + raw + ' yaad rakh"'); return true; }
+      setPair('shortcuts', name, normLink(raw));
+      say('🧠 Yaad rakh liya. "' + name + ' kholo" bolna.');
+    }
+    if (wantOpen) openTarget(raw);
+    return true;
+  }
+  // "ghar ka address <pata> yaad rakh"
+  if (SAVE_RE.test(text)) {
+    m = text.replace(SAVE_RE, ' ').trim().match(/^(.+?)\s+(?:ka|ki|ke)\s+(?:address|adress|pata)\s*(?:hai\s+|[:=-]\s*)?(.+)$/i);
+    if (m) {
+      const name = stripWords(m[1]), val = m[2].replace(/\s+(hai|bhai)$/i, '').trim();
+      if (name && val) { show(text); setPair('shortcuts', name, val); say('🧠 ' + name + ' ka pata yaad rakh liya. "' + name + ' kholo" bolna.'); return true; }
+    }
+  }
+  // 5) Saved naam kholo
+  if (OPEN_RE.test(text)) {
+    const want = stripWords(low);
+    const s = pairs('shortcuts').find(x => x.n.toLowerCase() === want);
+    if (s) { show(text); say(s.n + ' khol raha hoon.'); openTarget(s.v); return true; }
+  }
+  return false;
+}
+
+// Internet na ho (ya AI fail ho) tab ke jawab
+function offlineReply(text) {
+  const t = text.toLowerCase().trim();
+  if (/\b(help|kya kar sakt)/.test(t)) return 'Offline main ye kar sakta hoon: time, tareekh, hisaab (12*45), "yaad rakh ...", "kya yaad hai", "rahul ko call karo", torch on/off, saved shortcuts aur CCTV.';
+  if (/(time|samay|kitne baje|समय|बजे)/.test(t)) return 'Abhi ' + new Date().toLocaleTimeString('hi-IN', { hour: 'numeric', minute: '2-digit' }) + ' baje hain.';
+  if (/(tareekh|tarikh|date|aaj kya din|तारीख)/.test(t)) return 'Aaj ' + new Date().toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' hai.';
+  const sum = t.replace(/×|\bx\b|\bguna\b/g, '*').replace(/÷/g, '/').replace(/[^\d+\-*\/().]/g, '');
+  if (/\d[+\-*\/]\(?\d/.test(sum) && !/[a-z]{6,}/.test(t) && !sum.includes('**') && !sum.includes('//')) {
+    try { const v = Function('"use strict";return (' + sum + ')')(); if (Number.isFinite(v)) return 'Jawab: ' + Math.round(v * 1e6) / 1e6; } catch (e) {}
+  }
+  if (/(kya yaad|yaad kya|kya pata hai)/.test(t)) return facts.length ? 'Mujhe ye yaad hai:\n' + facts.join('\n') : 'Abhi kuch yaad nahi.';
+  if (SAVE_RE.test(text)) { const f = text.replace(SAVE_RE, ' ').replace(/^\s*(ki|ke)\s+/i, '').trim(); if (f) return 'Theek hai. [[REMEMBER: ' + f.replace(/[\[\]]/g, '') + ']]'; }
+  if (/torch|टॉर्च/.test(t)) return /(off|band|bujha|बंद)/.test(t) ? '[[TORCH: off]]' : '[[TORCH: on]]';
+  if (/(call|phone lagao|कॉल)/.test(t)) {
+    const c = get('contacts').split('\n').map(l => l.split('=')).find(p => p[1] && p[0].trim() && t.includes(p[0].trim().toLowerCase()));
+    const n = c ? c[1].trim() : (t.match(/\+?\d{10,13}/) || [])[0];
+    if (n) return 'Call laga raha hoon. [[CALL: ' + n + ']]';
+  }
+  if (/^(hi|hello|namaste|hey|kaise ho)\b/.test(t)) return 'Namaste ' + (get('cUser') || 'Deva') + '! Abhi offline hoon, "help" likho.';
+  return '';
+}
+
+// ---------- CCTV ----------
+function closeCctv() { $('cctvStage').innerHTML = ''; $('cctv').hidden = true; }
+function showCam(name) {
+  const c = pairs('cams').find(x => x.n === name) || pairs('cams')[0];
+  const st = $('cctvStage'), note = $('cctvNote');
+  st.innerHTML = ''; note.textContent = '';
+  if (!c) { note.textContent = 'Koi camera nahi juda. Chat mein likho:\ncctv add gate http://192.168.1.10:8080/video\nYa Settings → CCTV mein daalo.'; return; }
+  $('cctvSel').value = c.n;
+  if (/^rtsp:/i.test(c.v)) { note.textContent = 'RTSP browser mein nahi chalta. Ghar ke PC par go2rtc ya MediaMTX lagao aur uska http link yahan daalo.'; return; }
+  const path = c.v.split('?')[0];
+  let el;
+  if (/\.(mp4|webm|m3u8)$/i.test(path)) { el = document.createElement('video'); el.controls = el.autoplay = el.muted = el.playsInline = true; }
+  else if (/(mjpe?g|\/video$|videofeed|snapshot|\.jpe?g$)/i.test(c.v)) el = document.createElement('img');
+  else el = document.createElement('iframe');
+  el.onerror = () => { note.textContent = 'Camera nahi khula. Check karo: phone usi WiFi par hai? link sahi hai? "Alag kholo" dabakar dekho.'; };
+  el.src = c.v;
+  st.appendChild(el);
+  if (location.protocol === 'https:' && /^http:/i.test(c.v)) note.textContent = 'Video na dikhe to "Alag kholo" dabao (https app ke andar http camera block ho sakta hai).';
+}
+function openCctv(name) {
+  $('cctvSel').innerHTML = pairs('cams').map(c => '<option value="' + escM(c.n) + '">' + escM(c.n) + '</option>').join('');
+  $('cctv').hidden = false;
+  showCam(name);
+  if (voiceMode) stopVoice();
+}
+$('cctvBtn').onclick = () => { goBack(); openCctv(); };
+$('cctvClose').onclick = closeCctv;
+$('cctvSel').onchange = () => showCam($('cctvSel').value);
+$('cctvTab').onclick = () => { const c = pairs('cams').find(x => x.n === $('cctvSel').value); if (c) window.open(c.v, '_blank', 'noopener'); };
+$('cctvFull').onclick = () => { const s = $('cctvStage'); if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen().catch(() => {}); };
+
+$('eye').addEventListener('click', () => { if (!$('settings').hidden) goBack(); }, true);
+// Settings mein modes hamesha bhare rahein
+$('setBtn').addEventListener('click', fillModeSelects);
+
+// ---------- "Hey E8" wake word (app khuli ho tab) ----------
+let wakeRec = null, wakeWait = 0;
+const wakeOn = () => get('wake') === 'on';
+function wakeLabel() { $('wakeBtn').textContent = '👂 ' + (get('wakeWord') || 'hey e8') + ': ' + (wakeOn() ? 'ON' : 'OFF'); $('wakeBtn').classList.toggle('on', wakeOn()); }
+function wakeMatch(t) {
+  const w = (get('wakeWord') || 'hey e8').toLowerCase().trim();
+  const re = w === 'hey e8'
+    ? /(?:hey|hay|he|hi|हे|हेय|हाय)[\s,]*(?:e[\s-]?8|e[\s-]?eight|ee[\s-]?eight|a8|eight|ई[\s-]?(?:8|८|एट|आठ)|ए[\s-]?(?:8|८|एट))/i
+    : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s,]*'), 'i');
+  const m = t.match(re);
+  return m ? t.slice(m.index + m[0].length).replace(/^[\s,.!?]+/, '') : null;
+}
+function stopWake() { if (!wakeRec) return false; const r = wakeRec; wakeRec = null; try { r.abort(); } catch (e) {} return true; }
+function startWake() {
+  const r = new SR();
+  r.lang = 'hi-IN'; r.continuous = true; r.interimResults = false;
+  if (!navigator.onLine && 'processLocally' in r) r.processLocally = true;
+  r.onresult = e => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const rest = wakeMatch(e.results[i][0].transcript);
+      if (rest === null || wakeRec !== r) continue;
+      stopWake(); shock(1); burst(40);
+      if (rest) { unlockAudio(); voiceMode = true; send(rest); } else startListening();
+      return;
+    }
+  };
+  r.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { put('wake', 'off'); wakeLabel(); addMsg('sys', 'Mic ki permission do, phir "' + (get('wakeWord') || 'hey e8') + '" button dabao.'); }
+    else if (e.error === 'network' || e.error === 'language-not-supported') wakeWait = Date.now() + 15000;
+  };
+  r.onend = () => { if (wakeRec === r) { wakeRec = null; wakeWait = Math.max(wakeWait, Date.now() + 800); } };
+  wakeRec = r;
+  try { r.start(); } catch (e) { wakeRec = null; wakeWait = Date.now() + 3000; }
+}
+setInterval(() => {
+  if (!SR) return;
+  const ok = wakeOn() && orbState === 'off' && !busy && !document.hidden && $('cam').hidden && $('player').hidden && !(window.speechSynthesis && speechSynthesis.speaking) && !(curAudio && !curAudio.paused);
+  if (!ok) stopWake();
+  else if (!wakeRec && Date.now() > wakeWait) startWake();
+}, 700);
+$('wakeBtn').onclick = e => {
+  e.stopPropagation();
+  if (!SR) { addMsg('sys', 'Is browser mein mic support nahi, Chrome use karo.'); return; }
+  unlockAudio();
+  put('wake', wakeOn() ? 'off' : 'on'); wakeWait = 0; wakeLabel(); keepAwake(wakeOn());
+  
+};
+wakeLabel();
+
+// Offline mein bhi app khule (https par, sw.js saath mein ho to)
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
 // ---------- Shuru ----------
 (async () => {
   hfLabel(); locUI();
@@ -1996,6 +2566,7 @@ addEventListener('message', e => {
   const memOrTimeout = Promise.race([loadMem(), new Promise(r => setTimeout(r, 6000))]);
   await Promise.all([memOrTimeout, bootWait]);
   $('boot').classList.add('done');
+  wakeLabel();
   applyGps(); // app khulte hi location ki permission maango
   // Pendrive wale backup se khola gaya ho to yaadein aur settings wapas lao
   if (BACKUP) {
@@ -2008,11 +2579,6 @@ addEventListener('message', e => {
     const add = (BACKUP.facts || []).filter(f => !facts.includes(f));
     facts.push(...add);
     if (add.length || set) addMsg('sys', `📦 Backup se ${add.length} yaadein wapas aa gayi`);
-  }
-  if (!get('gemKey') && !get('groqKey') && !get('orKey')) {
-    addMsg('sys', 'Namaste ' + (get('cUser') || 'Deva') + '! Pehle ⚙️ Settings mein kam se kam ek API key daalo.');
-  } else {
-    addMsg('bot', 'Namaste ' + (get('cUser') || 'Deva') + '! Gole par tap karke bolo. 🔥');
   }
 })();
 </script>
